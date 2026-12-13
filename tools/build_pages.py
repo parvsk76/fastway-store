@@ -1,31 +1,126 @@
 #!/usr/bin/env python3
 """Generates all static, crawlable HTML pages, sitemap.xml and robots.txt for luumiya.com.
 Run from the project root:  python3 tools/build_pages.py
-Dynamic data (products, cart, orders) is rendered by js/shop.js at runtime; this script writes the page shells,
-header/footer, legal pages, guides, sitemap.xml and robots.txt with full SEO/JSON-LD metadata."""
+Reads js/config.js and js/seed-products.js so updates in js/ automatically sync into
+static HTML shells, featured product fallbacks, JSON-LD metadata, sitemap.xml and robots.txt."""
+from datetime import datetime, timezone
+from html import escape
 import json
 import os
 import re
+import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://luumiya.com"
-TODAY = "9 December 2026"
-ISO = "2026-12-09"
-SELLER_NAME = "Vaani Trading"
-SELLER_CITY = "Hansi"
-SELLER_STATE = "Haryana"
-SELLER_ADDRESS = "Hansi, Haryana, India"
-SUPPORT_EMAIL = "vaniparveenhindi@gmail.com"
-GRIEVANCE_OFFICER = "Parveen Kumar"
-pages_written = []
+NOW_UTC = datetime.now(timezone.utc)
+TODAY = NOW_UTC.strftime("%-d %B %Y") if os.name != "nt" else NOW_UTC.strftime("%d %B %Y").lstrip("0")
+ISO = NOW_UTC.strftime("%Y-%m-%d")
 
+# ---------------------------------------------------------------- read js/config.js
 config_path = os.path.join(ROOT, "js", "config.js")
-with open(config_path, encoding="utf-8") as f:
-    _cfg = f.read()
+_cfg = ""
+if os.path.exists(config_path):
+    with open(config_path, encoding="utf-8") as f:
+        _cfg = f.read()
 
-_m = re.search(r"ADSENSE_CLIENT:\s*'([^']*)'", _cfg)
-adsense_id = _m.group(1).strip() if _m else ""
+
+def read_cfg(key, default):
+    m = re.search(rf"{re.escape(key)}\s*:\s*(['\"])(.*?)\1", _cfg)
+    val = m.group(2).strip() if m else ""
+    return val if val else default
+
+
+SITE = read_cfg("SITE_URL", "https://luumiya.com").rstrip("/")
+SELLER_NAME = read_cfg("SELLER_NAME", "Vaani Trading")
+SELLER_CITY = read_cfg("SELLER_CITY", "Hansi")
+SELLER_STATE = read_cfg("SELLER_STATE", "Haryana")
+SELLER_ADDRESS = read_cfg("SELLER_ADDRESS", f"{SELLER_CITY}, {SELLER_STATE}, India")
+SUPPORT_EMAIL = read_cfg("SUPPORT_EMAIL", "vaniparveenhindi@gmail.com")
+GRIEVANCE_OFFICER = read_cfg("GRIEVANCE_OFFICER", "Parveen Kumar")
+adsense_id = read_cfg("ADSENSE_CLIENT", "")
 ADSENSE_META = f'<meta name="google-adsense-account" content="{adsense_id}">' if adsense_id else ""
+
+
+# ---------------------------------------------------------------- read js/seed-products.js
+def load_seed_products():
+    seed_path = os.path.join(ROOT, "js", "seed-products.js")
+    if not os.path.exists(seed_path):
+        return []
+    # Try Node.js first for exact JS object evaluation (works on GitHub Actions & local Node)
+    try:
+        node_script = (
+            "const fs = require('fs');"
+            "const vm = require('vm');"
+            "const ctx = { window: {}, globalThis: {} };"
+            "vm.createContext(ctx);"
+            f"vm.runInContext(fs.readFileSync({json.dumps(seed_path)}, 'utf8'), ctx);"
+            "const list = ctx.SEED_PRODUCTS || ctx.window.SEED_PRODUCTS || ctx.PRODUCTS || ctx.window.PRODUCTS || [];"
+            "process.stdout.write(JSON.stringify(Array.isArray(list) ? list : []));"
+        )
+        res = subprocess.run(["node", "-e", node_script], capture_output=True, text=True, check=True, timeout=10)
+        data = json.loads(res.stdout or "[]")
+        if isinstance(data, list):
+            return data
+    except Exception:
+        pass
+
+    # Fallback: extract JSON array literal if file uses standard JSON syntax
+    with open(seed_path, encoding="utf-8") as f:
+        raw = f.read()
+    m = re.search(r"=\s*(\[[\s\S]*?\])\s*;?\s*$", raw)
+    if m:
+        try:
+            return json.loads(m.group(1))
+        except Exception:
+            return []
+    return []
+
+
+SEED_PRODUCTS = load_seed_products()
+ACTIVE_PRODUCTS = [p for p in SEED_PRODUCTS if isinstance(p, dict) and p.get("active", True) is not False]
+
+
+def cat_count(cat_name):
+    return sum(1 for p in ACTIVE_PRODUCTS if str(p.get("category", "")).lower() == cat_name.lower())
+
+
+def fmt_inr(val):
+    try:
+        num = int(round(float(val)))
+        return f"₹{num:,}"
+    except Exception:
+        return ""
+
+
+def render_featured_fallback():
+    if not ACTIVE_PRODUCTS:
+        return '<div class="loading" style="grid-column:1/-1">Loading products…</div>'
+    featured = [p for p in ACTIVE_PRODUCTS if p.get("featured")] or ACTIVE_PRODUCTS
+    cards = []
+    for p in featured[:4]:
+        pid = escape(str(p.get("id", "")))
+        name = escape(str(p.get("name", "LUUMIYA Product")))
+        cat = escape(str(p.get("category", "")))
+        imgs = p.get("images") or ([p["image"]] if p.get("image") else [])
+        img = escape(str(imgs[0])) if imgs else "/images/products/LM-VC30-1.jpg"
+        price = p.get("price", 0)
+        mrp = p.get("mrp", 0)
+        stock = p.get("stock", 10)
+        out_tag = '<span class="tag out">Out of stock</span>' if stock == 0 else ""
+        mrp_html = f" <s>{fmt_inr(mrp)}</s>" if mrp and mrp > price else ""
+        off_pct = round((1 - price / mrp) * 100) if mrp and mrp > price else 0
+        off_html = f' <span class="off">{off_pct}% off</span>' if off_pct > 0 else ""
+        cards.append(
+            f'<a class="pcard" href="/product?id={pid}">'
+            f'<div class="img">{out_tag}<img src="{img}" alt="{name}" width="600" height="600" loading="lazy" decoding="async"></div>'
+            f'<span class="cat">{cat}</span>'
+            f'<h3>{name}</h3>'
+            f'<div class="price"><b>{fmt_inr(price)}</b>{mrp_html}{off_html}</div>'
+            f'</a>'
+        )
+    return "\n".join(cards)
+
+
+pages_written = []
 
 FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -116,6 +211,36 @@ def webpage_schema(name, url, description, page_type="WebPage"):
     )
 
 
+def catalog_itemlist_schema():
+    if not ACTIVE_PRODUCTS:
+        return ""
+    items = []
+    for idx, p in enumerate(ACTIVE_PRODUCTS, start=1):
+        pid = p.get("id")
+        if not pid:
+            continue
+        items.append({
+            "@type": "ListItem",
+            "position": idx,
+            "url": f"{SITE}/product?id={pid}",
+            "name": p.get("name", pid),
+        })
+    if not items:
+        return ""
+    return (
+        "\n"
+        + '<script type="application/ld+json">'
+        + json.dumps({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "LUUMIYA Product Catalogue",
+            "numberOfItems": len(items),
+            "itemListElement": items,
+        })
+        + "</script>"
+    )
+
+
 def header(nav):
     def link(label, href, key):
         current = ' aria-current="page"' if nav and nav == key else ""
@@ -148,12 +273,12 @@ def footer():
         <li data-cfg-row>Phone: <a data-cfg-tel="SELLER_PHONE" href="#"><span data-cfg="SELLER_PHONE"></span></a></li>
         <li data-cfg-row>Email: <a data-cfg-mail="SUPPORT_EMAIL" href="mailto:{SUPPORT_EMAIL}"><span data-cfg="SUPPORT_EMAIL">{SUPPORT_EMAIL}</span></a></li>
       </ul></div>
-    <div><h4>Shop</h4><ul>
+    <div><p class="f-head">Shop</p><ul>
       <li><a href="/shop">All products</a></li><li><a href="/shop?cat=Cosmetics">Skincare</a></li><li><a href="/shop?cat=Garments">Garments</a></li><li><a href="/shop?cat=Footwear">Footwear</a></li><li><a href="/cart">Shopping bag</a></li></ul></div>
-    <div><h4>Help</h4><ul>
+    <div><p class="f-head">Help</p><ul>
       <li><a href="/account">My account and orders</a></li><li><a href="/track">Track your order</a></li><li><a href="/pages/shipping-policy">Shipping policy</a></li><li><a href="/pages/refund-policy">Refunds and returns</a></li><li><a href="/size-guide">Size guide</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pages/contact">Contact us</a></li></ul></div>
-    <div><h4>Company</h4><ul>
-      <li><a href="/about">About LUUMIYA</a></li><li><a href="/guides">Guides</a></li><li><a href="/pages/terms">Terms and conditions</a></li><li><a href="/pages/privacy-policy">Privacy policy</a></li><li><a href="/pages/cookie-policy">Cookie policy</a></li><li><a href="/pages/disclaimer">Disclaimer</a></li><li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    <div><p class="f-head">Company</p><ul>
+      <li><a href="/about">About LUUMIYA</a></li><li><a href="/guides">Guides</a></li><li><a href="https://finance.luumiya.com/" target="_blank" rel="noopener">Luumiya Finance</a></li><li><a href="https://studio.luumiya.com/" target="_blank" rel="noopener">Luumiya Studio</a></li><li><a href="/pages/terms">Terms and conditions</a></li><li><a href="/pages/privacy-policy">Privacy policy</a></li><li><a href="/pages/cookie-policy">Cookie policy</a></li><li><a href="/pages/disclaimer">Disclaimer</a></li><li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
   </div>
   <div class="legal-line"><span>© 2026 {SELLER_NAME}. All rights reserved. LUUMIYA is a brand of {SELLER_NAME}.</span><span>Prices in INR, inclusive of GST. Pay by UPI, card, netbanking or cash on delivery.</span></div>
 </div></footer>'''
@@ -189,9 +314,9 @@ def write(
 
     url = clean_url(path)
     robots_tag = robots or "index, follow, max-image-preview:large"
-    tw_card = "summary_large_image" if "/images/products/" in og_image else "summary"
+    tw_card = "summary_large_image" if ("/images/products/" in og_image or "/eco-" in og_image) else "summary"
     canonical_line = f'<link rel="canonical" href="{url}">' if canonical and not robots else ""
-    alt_text = "LUUMIYA skincare, cotton garments and footwear by Vaani Trading"
+    alt_text = f"LUUMIYA skincare, cotton garments and footwear by {SELLER_NAME}"
 
     html = f'''<!DOCTYPE html>
 <html lang="en-IN">
@@ -266,6 +391,101 @@ def legal(path, title, desc, h1, body, intro="", schema_desc=""):
 
 
 # ---------------------------------------------------------------- storefront shells
+cos_n = cat_count("Cosmetics")
+gar_n = cat_count("Garments")
+foot_n = cat_count("Footwear")
+
+HOME_INLINE_CSS = '''<link rel="preload" as="image" href="/images/products/LM-KURTA-1.jpg" fetchpriority="high">
+<style>
+  .arches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    align-items: end;
+    height: 360px;
+    min-height: 360px;
+    contain: strict;
+  }
+  .arches .arch {
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px 14px 20px;
+    border-radius: 999px 999px 0 0;
+    height: 260px;
+    contain: layout style paint;
+  }
+  .arches .arch:nth-child(1) { height: 300px; }
+  .arches .arch:nth-child(2) { height: 360px; }
+  .arches .arch:nth-child(3) { height: 260px; }
+  .arches .arch img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .arches .arch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20, 8, 28, 0.9) 18%, rgba(20, 8, 28, 0.35) 65%, rgba(20, 8, 28, 0.12) 100%);
+    z-index: 1;
+  }
+  .arches .arch strong,
+  .arches .arch span {
+    position: relative;
+    z-index: 2;
+    color: #ffffff !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    display: block;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  .arches .arch strong {
+    font-weight: 700;
+    line-height: 1.25;
+    height: 1.25em;
+    overflow: hidden;
+  }
+  .arches .arch span {
+    font-size: 0.84rem;
+    line-height: 1.35;
+    height: 1.35em;
+    min-width: 84px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .story .frame {
+    position: relative;
+    overflow: hidden;
+  }
+  .story .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  @media (max-width: 1020px) {
+    .arches { height: 320px; min-height: 320px; }
+    .arches .arch:nth-child(1) { height: 268px; }
+    .arches .arch:nth-child(2) { height: 320px; }
+    .arches .arch:nth-child(3) { height: 232px; }
+  }
+  @media (max-width: 620px) {
+    .arches { height: 260px; min-height: 260px; gap: 8px; }
+    .arches .arch { padding: 14px 8px 14px; }
+    .arches .arch:nth-child(1) { height: 220px; }
+    .arches .arch:nth-child(2) { height: 260px; }
+    .arches .arch:nth-child(3) { height: 190px; }
+    .arches .arch strong { font-size: 0.92rem; }
+    .arches .arch span { font-size: 0.74rem; min-width: 72px; }
+  }
+</style>'''
+
 write(
     "index.html",
     "LUUMIYA | Skincare, Cotton Garments & Footwear in India",
@@ -274,21 +494,30 @@ write(
   <div><h1>Soft light for everyday life.</h1>
     <p class="lead">LUUMIYA brings together skincare, cotton clothing and comfortable footwear, with honest prices that already include GST.</p>
     <div class="cta"><a class="btn gold" href="/shop">Shop the collection</a><a class="btn light" href="/guides">Read our guides</a></div></div>
-  <div class="arches" aria-label="Shop by category">
-    <a class="arch" href="/shop?cat=Cosmetics"><strong>Skincare</strong><span data-count="Cosmetics"></span></a>
-    <a class="arch" href="/shop?cat=Garments"><strong>Garments</strong><span data-count="Garments"></span></a>
-    <a class="arch" href="/shop?cat=Footwear"><strong>Footwear</strong><span data-count="Footwear"></span></a>
+  <div class="arches" role="region" aria-label="Shop by category">
+    <a class="arch" href="/shop?cat=Cosmetics">
+      <img src="/images/products/LM-GLOW-1.jpg" alt="LUUMIYA daily skincare collection" width="800" height="1000" loading="eager" decoding="async">
+      <strong>Skincare</strong><span data-count="Cosmetics">{cos_n} products</span>
+    </a>
+    <a class="arch" href="/shop?cat=Garments">
+      <img src="/images/products/LM-KURTA-1.jpg" alt="LUUMIYA breathable cotton garments" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async">
+      <strong>Garments</strong><span data-count="Garments">{gar_n} products</span>
+    </a>
+    <a class="arch" href="/shop?cat=Footwear">
+      <img src="/images/products/LM-SLIDE-1.jpg" alt="LUUMIYA everyday comfortable footwear" width="800" height="1000" loading="eager" decoding="async">
+      <strong>Footwear</strong><span data-count="Footwear">{foot_n} products</span>
+    </a>
   </div></div></section>
 <section class="section"><div class="wrap">
   <div class="sec-head"><div><h2>Featured this season</h2><p>A short edit of what customers reach for first.</p></div><a class="btn ghost sm" href="/shop">View all products</a></div>
-  <div class="grid" id="featured"><div class="loading" style="grid-column:1/-1">Loading products…</div></div></div></section>
+  <div class="grid" id="featured">{render_featured_fallback()}</div></div></section>
 <section class="section tight"><div class="wrap"><div class="values">
-  <div><h4>Prices include GST</h4><p>The price you see is the price you pay for the product. Shipping is shown before you confirm.</p></div>
-  <div><h4>Easy returns</h4><p>Return garments and footwear within 7 days of delivery if unused, with tags and unboxing video proof.</p></div>
-  <div><h4>Track every order</h4><p>Use your order ID and mobile number to follow your parcel from our shelf to your door.</p></div>
-  <div><h4>Cash on delivery</h4><p>Prefer to pay at the door? Cash on delivery is available on eligible orders.</p></div></div></div></section>
+  <div><h3 class="val-h">Prices include GST</h3><p>The price you see is the price you pay for the product. Shipping is shown before you confirm.</p></div>
+  <div><h3 class="val-h">Easy returns</h3><p>Return garments and footwear within 7 days of delivery if unused, with tags and unboxing video proof.</p></div>
+  <div><h3 class="val-h">Track every order</h3><p>Use your order ID and mobile number to follow your parcel from our shelf to your door.</p></div>
+  <div><h3 class="val-h">Cash on delivery</h3><p>Prefer to pay at the door? Cash on delivery is available on eligible orders.</p></div></div></div></section>
 <section class="section white"><div class="wrap story">
-  <div class="frame" aria-hidden="true"><svg viewBox="0 0 200 200" width="45%" aria-hidden="true"><circle cx="100" cy="100" r="14" fill="#fff" opacity=".9"/><circle cx="100" cy="100" r="40" fill="none" stroke="#fff" stroke-opacity=".5"/><circle cx="100" cy="100" r="70" fill="none" stroke="#fff" stroke-opacity=".25"/></svg></div>
+  <div class="frame"><img src="/images/products/LM-VC30-1.jpg" alt="LUUMIYA Vitamin C skincare bottle by {SELLER_NAME}" width="800" height="1000" loading="lazy" decoding="async"></div>
   <div><h2>Why we named it LUUMIYA</h2>
     <p>The name is built around light. We wanted a small brand that feels calm and clear: clean labels on skincare, breathable cotton on the hanger and shoes that are easy to live in.</p>
     <p>LUUMIYA is run by {SELLER_NAME} from {SELLER_CITY}, {SELLER_STATE}. We list the material, the size and the country of origin on every product page, because you should know what you are buying before you pay.</p>
@@ -299,6 +528,44 @@ write(
     <a class="gcard" href="/guides/skincare-routine-indian-climate"><h3>A simple skincare routine for Indian weather</h3><p>Four steps that work in humid summers and dry winters.</p></a>
     <a class="gcard" href="/guides/choosing-kurta-fit-and-fabric"><h3>How to choose a kurta: fit, fabric and care</h3><p>Read the label, measure yourself and keep cotton soft for years.</p></a>
     <a class="gcard" href="/guides/sneaker-fit-and-care"><h3>Getting the right sneaker fit</h3><p>When to measure, what to check and how to clean EVA soles.</p></a></div></div></section>
+<section class="section"><div class="wrap">
+  <div class="sec-head">
+    <div>
+      <h2>More from LUUMIYA</h2>
+      <p>Explore our dedicated finance tools and browser-based creator studio.</p>
+    </div>
+  </div>
+  <div class="eco-grid">
+    <a class="eco-card" href="https://finance.luumiya.com/" target="_blank" rel="noopener">
+      <div class="eco-media">
+        <img src="/eco-finance.jpg" alt="Luumiya Finance stock research and planning tools preview" width="800" height="669" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <span class="eco-badge">Finance Hub</span>
+        <h3>Luumiya Finance</h3>
+        <p>Research NSE and BSE stocks, run SIP, EMI, tax and PPF calculators, and read educational guides for everyday planning.</p>
+      </div>
+      <div class="eco-foot">
+        <span class="eco-meta">finance.luumiya.com</span>
+        <span class="eco-cta">Open Finance &rarr;</span>
+      </div>
+    </a>
+    <a class="eco-card" href="https://studio.luumiya.com/" target="_blank" rel="noopener">
+      <div class="eco-media">
+        <img src="/eco-studio.jpg" alt="Luumiya Studio browser-local AI image and audio tools preview" width="800" height="669" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <span class="eco-badge">Creator Tools</span>
+        <h3>Luumiya Studio</h3>
+        <p>Remove backgrounds, compress and resize images, and clean voice recordings right in your browser with zero uploads.</p>
+      </div>
+      <div class="eco-foot">
+        <span class="eco-meta">studio.luumiya.com</span>
+        <span class="eco-cta">Open Studio &rarr;</span>
+      </div>
+    </a>
+  </div>
+</div></section>
 {AD}''',
     nav="home",
     store=True,
@@ -306,7 +573,9 @@ write(
     og_image=f"{SITE}/images/products/LM-VC30-1.jpg",
     priority="1.0",
     changefreq="daily",
-    extra_head='<script type="application/ld+json">'
+    extra_head=HOME_INLINE_CSS
+    + "\n"
+    + '<script type="application/ld+json">'
     + json.dumps({"@context": "https://schema.org", **org_schema(with_contact=True)})
     + "</script>\n"
     + '<script type="application/ld+json">'
@@ -349,6 +618,7 @@ write(
         "Browse LUUMIYA skincare, cotton garments and everyday footwear priced in INR inclusive of GST.",
         "CollectionPage",
     )
+    + catalog_itemlist_schema()
     + "\n"
     + breadcrumb_schema([("Home", f"{SITE}/"), ("Shop", f"{SITE}/shop")]),
 )
@@ -779,7 +1049,7 @@ legal(
 <h2>8. Your account and conduct</h2><p>You agree to provide correct information, not to misuse the site, attempt to access admin areas or other users' data, interfere with security, or use automated tools to scrape or overload the site.</p>
 <h2>9. Intellectual property</h2><p>The LUUMIYA name, logo, product photographs, text and design belong to {SELLER_NAME} or its licensors. You may not copy or reuse them for commercial purposes without written permission.</p>
 <h2>10. Limitation of liability</h2><p>To the extent permitted by law, we are not liable for indirect or consequential loss. Our total liability for any order is limited to the amount you paid for that order. Nothing in these terms limits your rights under the Consumer Protection Act, 2019.</p>
-<h2>11. Governing law</h2><p>These terms are governed by the laws of India. Courts in Hansi / Hisar, Haryana have jurisdiction, subject to your rights as a consumer under applicable law.</p>
+<h2>11. Governing law</h2><p>These terms are governed by the laws of India. Courts in {SELLER_CITY} / Hisar, {SELLER_STATE} have jurisdiction, subject to your rights as a consumer under applicable law.</p>
 <h2>12. Grievance redressal</h2><p>If you have a complaint, write to our Grievance Officer, <span data-cfg="GRIEVANCE_OFFICER">{GRIEVANCE_OFFICER}</span>, at <a data-cfg-mail="GRIEVANCE_EMAIL" href="mailto:{SUPPORT_EMAIL}"><span data-cfg="GRIEVANCE_EMAIL">{SUPPORT_EMAIL}</span></a>. We acknowledge within 48 hours and aim to resolve within one month.</p>
 <h2>13. Changes</h2><p>We may update these terms from time to time. The version on this page when you place an order applies to that order.</p>''',
 )
@@ -882,4 +1152,4 @@ with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as out:
     out.write(
         f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /cart\nDisallow: /checkout\nDisallow: /account\n\nSitemap: {SITE}/sitemap.xml\n"
     )
-print(f"Generated {len(pages_written)} indexable pages + sitemap.xml + robots.txt")
+print(f"Generated {len(pages_written)} indexable pages ({len(ACTIVE_PRODUCTS)} products synced) + sitemap.xml + robots.txt")
