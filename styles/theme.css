@@ -243,8 +243,11 @@ details.acc ul{margin:0;padding-left:18px}
 
 /* Luumiya Ecosystem Preview Cards */
 .eco-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:8px}
-.eco-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+.eco-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
 .eco-card:hover{border-color:var(--gold);box-shadow:var(--shadow);transform:translateY(-2px);color:var(--ink)}
+.eco-media{aspect-ratio:800/669;background:var(--pearl);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.eco-media img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .35s ease}
+.eco-card:hover .eco-media img{transform:scale(1.02)}
 .eco-badge{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--pearl);color:var(--plum);border:1px solid var(--line-2);width:fit-content}
 .eco-card h3{margin:10px 0 6px;color:var(--plum)}
 .eco-card p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.58}
