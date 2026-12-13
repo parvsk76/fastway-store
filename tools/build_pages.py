@@ -2,7 +2,7 @@
 """Generates all static, crawlable HTML pages, sitemap.xml and robots.txt for luumiya.com.
 Run from the project root:  python3 tools/build_pages.py
 Reads js/config.js and js/seed-products.js so updates in js/ automatically sync into
-static HTML shells, featured product fallbacks, JSON-LD metadata, sitemap.xml and robots.txt."""
+static HTML shells, featured product fallbacks, ecosystem cards, JSON-LD metadata, sitemap.xml and robots.txt."""
 from datetime import datetime, timezone
 from html import escape
 import json
@@ -39,13 +39,70 @@ GRIEVANCE_OFFICER = read_cfg("GRIEVANCE_OFFICER", "Parveen Kumar")
 adsense_id = read_cfg("ADSENSE_CLIENT", "")
 ADSENSE_META = f'<meta name="google-adsense-account" content="{adsense_id}">' if adsense_id else ""
 
+# ---------------------------------------------------------------- Ecosystem Cards (Auto-adjusts for 2, 3, or 4+ cards)
+# Kal ko koi naya card add karna ho to bas is list me ek dict add karein —
+# footer links aur sabhi allowed pages ke cards apne aap adjust ho jayenge.
+ECOSYSTEM_CARDS = [
+    {
+        "title": "Luumiya Finance",
+        "badge": "Finance Hub",
+        "url": "https://finance.luumiya.com/",
+        "domain": "finance.luumiya.com",
+        "cta": "Open Finance",
+        "img": "/eco-finance.jpg",
+        "alt": "Luumiya Finance stock research and planning tools preview",
+        "desc": "Research NSE and BSE stocks, run SIP, EMI, tax and PPF calculators, and read educational guides for everyday planning.",
+    },
+    {
+        "title": "Luumiya Studio",
+        "badge": "Creator Tools",
+        "url": "https://studio.luumiya.com/",
+        "domain": "studio.luumiya.com",
+        "cta": "Open Studio",
+        "img": "/eco-studio.jpg",
+        "alt": "Luumiya Studio browser-local AI image and audio tools preview",
+        "desc": "Remove backgrounds, compress and resize images, and clean voice recordings right in your browser with zero uploads.",
+    },
+]
+
+
+def ecosystem_section():
+    if not ECOSYSTEM_CARDS:
+        return ""
+    cards_html = []
+    for c in ECOSYSTEM_CARDS:
+        cards_html.append(f'''    <a class="eco-card" href="{escape(c['url'])}" target="_blank" rel="noopener">
+      <div class="eco-media">
+        <img src="{escape(c['img'])}" alt="{escape(c['alt'])}" width="800" height="450" loading="lazy" decoding="async">
+      </div>
+      <div class="eco-body">
+        <span class="eco-badge">{escape(c['badge'])}</span>
+        <h3>{escape(c['title'])}</h3>
+        <p>{escape(c['desc'])}</p>
+      </div>
+      <div class="eco-foot">
+        <span class="eco-meta">{escape(c['domain'])}</span>
+        <span class="eco-cta">{escape(c['cta'])} &rarr;</span>
+      </div>
+    </a>''')
+    return f'''<section class="section eco-wrap" aria-label="More from LUUMIYA"><div class="wrap">
+  <div class="sec-head">
+    <div>
+      <h2>More from LUUMIYA</h2>
+      <p>Explore our dedicated finance tools and browser-based creator studio.</p>
+    </div>
+  </div>
+  <div class="eco-grid">
+{chr(10).join(cards_html)}
+  </div>
+</div></section>'''
+
 
 # ---------------------------------------------------------------- read js/seed-products.js
 def load_seed_products():
     seed_path = os.path.join(ROOT, "js", "seed-products.js")
     if not os.path.exists(seed_path):
         return []
-    # Try Node.js first for exact JS object evaluation (works on GitHub Actions & local Node)
     try:
         node_script = (
             "const fs = require('fs');"
@@ -63,7 +120,6 @@ def load_seed_products():
     except Exception:
         pass
 
-    # Fallback: extract JSON array literal if file uses standard JSON syntax
     with open(seed_path, encoding="utf-8") as f:
         raw = f.read()
     m = re.search(r"=\s*(\[[\s\S]*?\])\s*;?\s*$", raw)
@@ -145,6 +201,60 @@ LOGO = (
     '<path d="M5 44V20C5 10 12 4 20 4s15 6 15 16v24" fill="none" stroke="currentColor" stroke-width="3"/>'
     '<circle cx="20" cy="26" r="5" fill="#C7A46A"/></svg>'
 )
+
+# Compact & auto-adjustable grid CSS for ecosystem cards + AdSense safe spacing
+ECO_CSS = '''<style>
+  .eco-wrap {
+    padding-top: 36px;
+    padding-bottom: 44px;
+  }
+  .eco-wrap .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    align-items: stretch;
+  }
+  .eco-wrap .eco-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px;
+    border-radius: 14px;
+    gap: 10px;
+  }
+  .eco-wrap .eco-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 170px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .eco-wrap .eco-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .eco-wrap .eco-body h3 {
+    font-size: 1.05rem;
+    margin: 6px 0 4px;
+    line-height: 1.3;
+  }
+  .eco-wrap .eco-body p {
+    font-size: 0.87rem;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .eco-wrap .eco-foot {
+    padding-top: 8px;
+    font-size: 0.82rem;
+  }
+  /* AdSense safe buffer zone so ecosystem cards never touch ad containers */
+  .eco-wrap + .ad,
+  .ad + .eco-wrap {
+    margin-top: 28px;
+  }
+</style>'''
 
 
 def clean_url(path):
@@ -263,6 +373,10 @@ def header(nav):
 
 
 def footer():
+    eco_links = "".join(
+        f'<li><a href="{escape(c["url"])}" target="_blank" rel="noopener">{escape(c["title"])}</a></li>'
+        for c in ECOSYSTEM_CARDS
+    )
     return f'''<footer class="site-footer"><div class="wrap">
   <div class="fgrid">
     <div><a class="brand" href="/">{LOGO}<b>LUUMIYA</b></a>
@@ -273,12 +387,12 @@ def footer():
         <li data-cfg-row>Phone: <a data-cfg-tel="SELLER_PHONE" href="#"><span data-cfg="SELLER_PHONE"></span></a></li>
         <li data-cfg-row>Email: <a data-cfg-mail="SUPPORT_EMAIL" href="mailto:{SUPPORT_EMAIL}"><span data-cfg="SUPPORT_EMAIL">{SUPPORT_EMAIL}</span></a></li>
       </ul></div>
-    <div><p class="f-head">Shop</p><ul>
+    <div><h4>Shop</h4><ul>
       <li><a href="/shop">All products</a></li><li><a href="/shop?cat=Cosmetics">Skincare</a></li><li><a href="/shop?cat=Garments">Garments</a></li><li><a href="/shop?cat=Footwear">Footwear</a></li><li><a href="/cart">Shopping bag</a></li></ul></div>
-    <div><p class="f-head">Help</p><ul>
+    <div><h4>Help</h4><ul>
       <li><a href="/account">My account and orders</a></li><li><a href="/track">Track your order</a></li><li><a href="/pages/shipping-policy">Shipping policy</a></li><li><a href="/pages/refund-policy">Refunds and returns</a></li><li><a href="/size-guide">Size guide</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pages/contact">Contact us</a></li></ul></div>
-    <div><p class="f-head">Company</p><ul>
-      <li><a href="/about">About LUUMIYA</a></li><li><a href="/guides">Guides</a></li><li><a href="https://finance.luumiya.com/" target="_blank" rel="noopener">Luumiya Finance</a></li><li><a href="https://studio.luumiya.com/" target="_blank" rel="noopener">Luumiya Studio</a></li><li><a href="/pages/terms">Terms and conditions</a></li><li><a href="/pages/privacy-policy">Privacy policy</a></li><li><a href="/pages/cookie-policy">Cookie policy</a></li><li><a href="/pages/disclaimer">Disclaimer</a></li><li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+    <div><h4>Company</h4><ul>
+      <li><a href="/about">About LUUMIYA</a></li><li><a href="/guides">Guides</a></li>{eco_links}<li><a href="/pages/terms">Terms and conditions</a></li><li><a href="/pages/privacy-policy">Privacy policy</a></li><li><a href="/pages/cookie-policy">Cookie policy</a></li><li><a href="/pages/disclaimer">Disclaimer</a></li><li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
   </div>
   <div class="legal-line"><span>© 2026 {SELLER_NAME}. All rights reserved. LUUMIYA is a brand of {SELLER_NAME}.</span><span>Prices in INR, inclusive of GST. Pay by UPI, card, netbanking or cash on delivery.</span></div>
 </div></footer>'''
@@ -302,6 +416,7 @@ def write(
     og_image=f"{SITE}/favicon-96x96.png",
     priority="0.8",
     changefreq="monthly",
+    with_eco=False,
 ):
     r = "/"
     scripts = '<script src="/js/consent.js" defer></script>\n'
@@ -317,6 +432,7 @@ def write(
     tw_card = "summary_large_image" if ("/images/products/" in og_image or "/eco-" in og_image) else "summary"
     canonical_line = f'<link rel="canonical" href="{url}">' if canonical and not robots else ""
     alt_text = f"LUUMIYA skincare, cotton garments and footwear by {SELLER_NAME}"
+    eco_head = f"\n{ECO_CSS}" if with_eco else ""
 
     html = f'''<!DOCTYPE html>
 <html lang="en-IN">
@@ -345,7 +461,7 @@ def write(
 {FAVICONS}
 {FONTS}
 <link rel="preload" as="style" href="/styles/theme.css">
-<link rel="stylesheet" href="/styles/theme.css">
+<link rel="stylesheet" href="/styles/theme.css">{eco_head}
 {extra_head}
 {ADSENSE_META}
 </head>
@@ -528,47 +644,11 @@ write(
     <a class="gcard" href="/guides/skincare-routine-indian-climate"><h3>A simple skincare routine for Indian weather</h3><p>Four steps that work in humid summers and dry winters.</p></a>
     <a class="gcard" href="/guides/choosing-kurta-fit-and-fabric"><h3>How to choose a kurta: fit, fabric and care</h3><p>Read the label, measure yourself and keep cotton soft for years.</p></a>
     <a class="gcard" href="/guides/sneaker-fit-and-care"><h3>Getting the right sneaker fit</h3><p>When to measure, what to check and how to clean EVA soles.</p></a></div></div></section>
-<section class="section"><div class="wrap">
-  <div class="sec-head">
-    <div>
-      <h2>More from LUUMIYA</h2>
-      <p>Explore our dedicated finance tools and browser-based creator studio.</p>
-    </div>
-  </div>
-  <div class="eco-grid">
-    <a class="eco-card" href="https://finance.luumiya.com/" target="_blank" rel="noopener">
-      <div class="eco-media">
-        <img src="/eco-finance.jpg" alt="Luumiya Finance stock research and planning tools preview" width="800" height="669" loading="lazy" decoding="async">
-      </div>
-      <div>
-        <span class="eco-badge">Finance Hub</span>
-        <h3>Luumiya Finance</h3>
-        <p>Research NSE and BSE stocks, run SIP, EMI, tax and PPF calculators, and read educational guides for everyday planning.</p>
-      </div>
-      <div class="eco-foot">
-        <span class="eco-meta">finance.luumiya.com</span>
-        <span class="eco-cta">Open Finance &rarr;</span>
-      </div>
-    </a>
-    <a class="eco-card" href="https://studio.luumiya.com/" target="_blank" rel="noopener">
-      <div class="eco-media">
-        <img src="/eco-studio.jpg" alt="Luumiya Studio browser-local AI image and audio tools preview" width="800" height="669" loading="lazy" decoding="async">
-      </div>
-      <div>
-        <span class="eco-badge">Creator Tools</span>
-        <h3>Luumiya Studio</h3>
-        <p>Remove backgrounds, compress and resize images, and clean voice recordings right in your browser with zero uploads.</p>
-      </div>
-      <div class="eco-foot">
-        <span class="eco-meta">studio.luumiya.com</span>
-        <span class="eco-cta">Open Studio &rarr;</span>
-      </div>
-    </a>
-  </div>
-</div></section>
+{ecosystem_section()}
 {AD}''',
     nav="home",
     store=True,
+    with_eco=True,
     extra_body_attr='data-page="home"',
     og_image=f"{SITE}/images/products/LM-VC30-1.jpg",
     priority="1.0",
@@ -605,9 +685,11 @@ write(
       <label for="sort" style="position:absolute;left:-999px">Sort by</label><select id="sort"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="discount">Biggest discount</option></select></div></div>
   <p class="small muted" id="resultCount" aria-live="polite"></p>
   <div class="grid" id="grid"><div class="loading" style="grid-column:1/-1">Loading products…</div></div></div></section>
+{ecosystem_section()}
 {AD}''',
     nav="shop",
     store=True,
+    with_eco=True,
     extra_body_attr='data-page="shop"',
     og_image=f"{SITE}/images/products/LM-VC30-1.jpg",
     priority="0.9",
@@ -946,8 +1028,9 @@ for slug, title, desc, blurb, img, body in guides:
         f"{title} | LUUMIYA Guides",
         desc,
         head(title, f"Published {TODAY} by the LUUMIYA team.", '<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a></p>')
-        + f'<section class="section white"><div class="wrap" style="max-width:920px"><article class="prose card">{body}</article></div></section>{AD}',
+        + f'<section class="section white"><div class="wrap" style="max-width:920px"><article class="prose card">{body}</article></div></section>{ecosystem_section()}{AD}',
         nav="guides",
+        with_eco=True,
         og_type="article",
         og_image=g_img,
         priority="0.8",
@@ -960,8 +1043,9 @@ write(
     "Skincare, Garment & Footwear Guides | LUUMIYA",
     "Practical buying, fit and care guides from LUUMIYA for Indian skincare routines, breathable cotton kurtas and everyday footwear.",
     head("LUUMIYA guides", "Practical advice on skincare routines, garment fit and footwear care for Indian weather.")
-    + f'<section class="section"><div class="wrap"><div class="guide-grid">{guide_cards}</div></div></section>{AD}',
+    + f'<section class="section"><div class="wrap"><div class="guide-grid">{guide_cards}</div></div></section>{ecosystem_section()}{AD}',
     nav="guides",
+    with_eco=True,
     priority="0.8",
     changefreq="weekly",
     extra_head=webpage_schema(
