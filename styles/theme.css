@@ -241,6 +241,18 @@ details.acc ul{margin:0;padding-left:18px}
 .explore-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 16px;list-style:none;padding:0;margin:14px 0 0}
 .explore-links li{font-size:.92rem;padding:9px 12px;background:#faf8fb;border-radius:8px}
 
+/* Luumiya Ecosystem Preview Cards */
+.eco-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:8px}
+.eco-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+.eco-card:hover{border-color:var(--gold);box-shadow:var(--shadow);transform:translateY(-2px);color:var(--ink)}
+.eco-badge{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--pearl);color:var(--plum);border:1px solid var(--line-2);width:fit-content}
+.eco-card h3{margin:10px 0 6px;color:var(--plum)}
+.eco-card p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.58}
+.eco-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem}
+.eco-meta{color:var(--muted);font-size:.84rem}
+.eco-cta{font-weight:700;color:var(--plum-2);white-space:nowrap}
+.eco-card:hover .eco-cta{color:var(--ink)}
+
 .faq details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:10px}
 .faq details[open]{background:#faf8fb}
 .faq summary{cursor:pointer;font-weight:700;line-height:1.45}
@@ -300,6 +312,7 @@ details.acc ul{margin:0;padding-left:18px}
 @media (max-width:720px){
   .guide-hero{grid-template-columns:1fr}
   .guide-doc{padding:22px 18px}
+  .eco-grid{grid-template-columns:1fr}
 }
 @media (max-width:620px){
   .grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
@@ -322,7 +335,7 @@ details.acc ul{margin:0;padding-left:18px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.site-header,.announce,.site-footer,.consent,.ad{display:none}}
 
-/* ---- CLS: reserve space for catalogue grids that fill in after load ---- */
+/* CLS: reserve space for catalogue grids that fill in after load */
 #featured { min-height: 540px; }
 @media (min-width: 900px) {
   #featured { min-height: 380px; }
