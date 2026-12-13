@@ -241,20 +241,25 @@ details.acc ul{margin:0;padding-left:18px}
 .explore-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 16px;list-style:none;padding:0;margin:14px 0 0}
 .explore-links li{font-size:.92rem;padding:9px 12px;background:#faf8fb;border-radius:8px}
 
-/* Luumiya Ecosystem Preview Cards */
-.eco-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:8px}
-.eco-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
+/* Luumiya Ecosystem Preview Cards (Compact & Auto-Adjustable for 2, 3, or 4+ cards) */
+.eco-wrap{padding-top:36px;padding-bottom:44px}
+.eco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:8px;align-items:stretch}
+.eco-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s,transform .2s}
 .eco-card:hover{border-color:var(--gold);box-shadow:var(--shadow);transform:translateY(-2px);color:var(--ink)}
-.eco-media{aspect-ratio:800/669;background:var(--pearl);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.eco-media{width:100%;aspect-ratio:16/9;max-height:165px;background:var(--pearl);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .eco-media img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .35s ease}
 .eco-card:hover .eco-media img{transform:scale(1.02)}
-.eco-badge{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--pearl);color:var(--plum);border:1px solid var(--line-2);width:fit-content}
-.eco-card h3{margin:10px 0 6px;color:var(--plum)}
-.eco-card p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.58}
-.eco-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.86rem}
-.eco-meta{color:var(--muted);font-size:.84rem}
+.eco-badge{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--pearl);color:var(--plum);border:1px solid var(--line-2);width:fit-content}
+.eco-card h3{margin:6px 0 4px;font-size:1.05rem;line-height:1.3;color:var(--plum)}
+.eco-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.48}
+.eco-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.84rem}
+.eco-meta{color:var(--muted);font-size:.82rem}
 .eco-cta{font-weight:700;color:var(--plum-2);white-space:nowrap}
 .eco-card:hover .eco-cta{color:var(--ink)}
+
+/* AdSense safe spacing around ecosystem blocks */
+.eco-wrap + .ad,
+.ad + .eco-wrap{margin-top:28px}
 
 .faq details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:10px}
 .faq details[open]{background:#faf8fb}
@@ -315,7 +320,6 @@ details.acc ul{margin:0;padding-left:18px}
 @media (max-width:720px){
   .guide-hero{grid-template-columns:1fr}
   .guide-doc{padding:22px 18px}
-  .eco-grid{grid-template-columns:1fr}
 }
 @media (max-width:620px){
   .grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
