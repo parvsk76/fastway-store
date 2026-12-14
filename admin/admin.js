@@ -660,9 +660,9 @@
       <button class="btn gold" id="printSel" type="button" ${
         state.sel.size ? '' : 'disabled'
       }>Download ${state.sel.size || ''} label${state.sel.size === 1 ? '' : 's'}</button></div>
-      <div class="tbl"><table class="t"><thead><tr><th><input type="checkbox" id="selAllOrders" ${
+      <div class="tbl"><table class="t orders"><thead><tr><th><input type="checkbox" id="selAllOrders" ${
         allChecked ? 'checked' : ''
-      } aria-label="Select all orders" style="width:auto"></th><th>Order</th><th>Customer</th><th>Items</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody>
+      } aria-label="Select all orders" style="width:auto"></th><th>Order</th><th>Customer</th><th>Items</th><th class="num">Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody>
       ${
         list.length
           ? list
@@ -696,7 +696,7 @@
                       ? `<div class="sub">${esc(o.courier || 'Blue Dart')}<br>${esc(o.awb)}</div>`
                       : ''
                   }</td>
-      <td><div class="acts"><button class="btn ghost sm" data-view-o="${esc(
+      <td><div class="acts stack"><button class="btn ghost sm" data-view-o="${esc(
         o.id
       )}" type="button">Manage</button><button class="btn ghost sm" data-label="${esc(
         o.id

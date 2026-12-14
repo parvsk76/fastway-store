@@ -639,3 +639,15 @@ code {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Orders table: keep Manage / Label / Invoice visible on every row */
+.t.orders th:first-child,.t.orders td:first-child{width:44px;min-width:0;max-width:none;padding-right:12px;text-align:center}
+.t.orders th:nth-child(2),.t.orders td:nth-child(2){min-width:130px;max-width:none}
+.t.orders td:nth-child(n+3){white-space:normal}
+.t.orders td:nth-child(3){min-width:170px}
+.t.orders td:nth-child(4){min-width:200px}
+.t.orders td.num{white-space:nowrap}
+.t.orders th:last-child,.t.orders td:last-child{width:112px;min-width:112px;position:sticky;right:0;background:#fff;box-shadow:-8px 0 8px -8px rgba(27,18,34,.18)}
+.t.orders th:last-child{background:#FAF8FB}
+.acts.stack{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:6px}
+.acts.stack .btn{width:100%}
