@@ -9,6 +9,7 @@
    Optional variable: ALLOWED_ORIGIN (comma-separated allowed origins)  */
 
 const DEFAULT_ORIGINS = [
+  'https://shop.luumiya.com',
   'https://luumiya.com',
   'https://www.luumiya.com',
   'https://studio.luumiya.com',
@@ -97,7 +98,7 @@ export default {
       .filter(Boolean);
     const reqOrigin = req.headers.get('Origin') || '';
     const isAllowed = !!reqOrigin && allowedOrigins.includes(reqOrigin);
-    const corsOrigin = isAllowed ? reqOrigin : (allowedOrigins[0] || 'https://luumiya.com');
+    const corsOrigin = isAllowed ? reqOrigin : (allowedOrigins[0] || 'https://shop.luumiya.com');
 
     const cors = {
       'Access-Control-Allow-Origin': corsOrigin,

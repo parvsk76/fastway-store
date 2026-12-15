@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates all static, crawlable HTML pages, sitemap.xml and robots.txt for luumiya.com.
+"""Generates all static, crawlable HTML pages, sitemap.xml and robots.txt for shop.luumiya.com.
 Run from the project root:  python3 tools/build_pages.py
 Reads js/config.js and js/seed-products.js so updates in js/ automatically sync into
 static HTML shells, featured product fallbacks, ecosystem cards, JSON-LD metadata, sitemap.xml and robots.txt."""
@@ -29,7 +29,7 @@ def read_cfg(key, default):
     return val if val else default
 
 
-SITE = read_cfg("SITE_URL", "https://luumiya.com").rstrip("/")
+SITE = read_cfg("SITE_URL", "https://shop.luumiya.com").rstrip("/")
 SELLER_NAME = read_cfg("SELLER_NAME", "Vaani Trading")
 SELLER_CITY = read_cfg("SELLER_CITY", "Hansi")
 SELLER_STATE = read_cfg("SELLER_STATE", "Haryana")
@@ -843,7 +843,7 @@ write(
     head("About LUUMIYA", f"A small brand from {SELLER_CITY}, {SELLER_STATE}, built around clear labels, honest pricing and good service.")
     + f'''<section class="section white"><div class="wrap" style="max-width:920px"><article class="prose card">
 <h2>Who we are</h2>
-<p>LUUMIYA is a brand of <strong>{SELLER_NAME}</strong>, a business based in {SELLER_ADDRESS}. We sell three kinds of everyday products: skincare, cotton garments and footwear. Our online store at luumiya.com ships across India.</p>
+<p>LUUMIYA is a brand of <strong>{SELLER_NAME}</strong>, a business based in {SELLER_ADDRESS}. We sell three kinds of everyday products: skincare, cotton garments and footwear. Our online store at shop.luumiya.com ships across India.</p>
 <h2>What we care about</h2>
 <h3>Clear information</h3><p>Every product page lists its material or key ingredients, size options, net quantity, country of origin and who markets it. If something is not suitable for returns, we say so before you pay.</p>
 <h3>Honest pricing</h3><p>Prices are shown in rupees and include GST. We show the MRP next to our selling price so you can see the saving. Shipping is calculated at checkout and is free on orders above ₹999.</p>
@@ -1194,6 +1194,421 @@ guides = [
 <p>Measure both feet, compare with the chart above and read the sole and upper details listed on the product page. If the size is not right, our <a href="/pages/refund-policy">Refund and Returns Policy</a> explains exchanges for footwear within 7 days of delivery, including the unboxing video requirement.</p>
 <p>See our <a href="/shop?cat=Footwear">footwear range</a> and check the care instructions on each product page.</p>''',
     ),
+    (
+        "vitamin-c-serum-guide",
+        "Vitamin C Serum: How to Choose, Use and Store It",
+        "A practical guide to using a Vitamin C serum in Indian weather: concentration, texture, how to layer it with sunscreen, patch testing, storage in heat and common mistakes.",
+        "Concentration, layering, storage and the mistakes to skip.",
+        "LM-VC30-1.jpg",
+        f'''
+<p>Vitamin C is one of the most popular ingredients in everyday skincare, and also one of the most misunderstood. People buy a bottle, apply too much on the first day, feel a sting and give up. Others leave it on a sunny bathroom shelf and wonder why the liquid turns dark. This guide explains what a Vitamin C serum is meant to do, how to read the label, how to fit it into a morning routine in Indian weather, and how to keep it fresh. It is general cosmetic information, not medical advice.</p>
+<div class="keybox"><h3>In short</h3><ul>
+<li><strong>Use it in the morning,</strong> on clean skin, before moisturiser and sunscreen.</li>
+<li><strong>Start slowly:</strong> a few drops, every second day for the first week.</li>
+<li><strong>Store it cool, dark and tightly closed.</strong> Heat and light spoil it.</li>
+<li><strong>Sunscreen is not optional</strong> when you use any active ingredient.</li></ul></div>
+
+<h2>What a Vitamin C serum is for</h2>
+<p>In cosmetics, Vitamin C is used for its antioxidant role. Brands position it as a step that supports a fresher, more even-looking complexion and helps protect skin from everyday environmental stress such as sunlight and pollution. It does not replace sunscreen, it does not change your skin type, and results depend on your skin, your routine and how consistently you use it. A serum is a lightweight, water-based or gel-like product that sits between your cleanser and moisturiser.</p>
+
+<h2>How to read the label</h2>
+<table><caption>What the label tells you about a Vitamin C serum</caption>
+<thead><tr><th>Label detail</th><th>What it means</th><th>What to look for</th></tr></thead><tbody>
+<tr><td>Form of Vitamin C</td><td>Ascorbic acid is the classic form. Derivatives are gentler and more stable.</td><td>The exact ingredient name in the list, not just "Vitamin C" on the front</td></tr>
+<tr><td>Strength (percentage)</td><td>Higher is not automatically better. Strong formulas can sting.</td><td>A moderate strength if you are new to actives</td></tr>
+<tr><td>Texture</td><td>Water-like, gel or light lotion</td><td>Gel or watery textures suit humid weather</td></tr>
+<tr><td>Packaging</td><td>Light and air speed up spoilage</td><td>Dark or opaque bottle with a dropper or pump</td></tr>
+<tr><td>Batch and expiry</td><td>Shows manufacture date and shelf life</td><td>A product that is well within its date</td></tr>
+<tr><td>Net quantity</td><td>Volume in ml</td><td>A size you will finish in one to two months</td></tr></tbody></table>
+
+<h2>How to use it step by step</h2>
+<ol class="steps">
+<li><strong>Cleanse.</strong> Wash your face with a mild cleanser and lukewarm water, then pat dry.</li>
+<li><strong>Patch test first.</strong> Apply a drop on the inner forearm and wait 24 hours before using it on your face.</li>
+<li><strong>Apply two to three drops.</strong> Spread across the face with clean fingertips, avoiding the eye area and any broken skin.</li>
+<li><strong>Wait a minute.</strong> Let the serum settle before the next layer.</li>
+<li><strong>Moisturise, then apply sunscreen.</strong> Use SPF 30 or higher as the very last step of your morning routine.</li></ol>
+
+<h2>Building up gradually</h2>
+<p>A mild tingle can happen with strong formulas, but burning, redness or swelling is a sign to stop. Introduce the serum slowly and keep the rest of your routine simple while skin gets used to it.</p>
+<table><caption>A simple four-week introduction plan</caption>
+<thead><tr><th>Week</th><th>How often</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Week 1</td><td>Every second morning</td><td>Two drops only. Watch how skin feels after an hour.</td></tr>
+<tr><td>Week 2</td><td>Four mornings a week</td><td>Increase only if there is no stinging or redness.</td></tr>
+<tr><td>Week 3</td><td>Daily, morning</td><td>Keep the moisturiser and sunscreen unchanged.</td></tr>
+<tr><td>Week 4 onward</td><td>Daily, morning</td><td>Judge results over at least four to eight weeks.</td></tr></tbody></table>
+
+<h2>What to combine it with, and what to separate</h2>
+<table><caption>Pairing Vitamin C with other products</caption>
+<thead><tr><th>Product</th><th>Together with Vitamin C?</th><th>Tip</th></tr></thead><tbody>
+<tr><td>Sunscreen</td><td>Yes, always</td><td>Apply sunscreen after the serum and moisturiser</td></tr>
+<tr><td>Niacinamide</td><td>Usually fine</td><td>Introduce them one at a time so you can tell what suits you</td></tr>
+<tr><td>Gel moisturiser or aloe gel</td><td>Yes</td><td>Helps balance dryness from actives</td></tr>
+<tr><td>Strong exfoliating acids or retinoids</td><td>Better on separate days or times</td><td>Use them in the evening if your skin is sensitive</td></tr></tbody></table>
+
+<h2>Keeping the serum fresh in Indian heat</h2>
+<p>Vitamin C breaks down when it meets air, light and heat. A serum that has darkened a lot, smells sharp or burnt, or feels different from when you bought it may have degraded and should not be used. In a hot Indian summer, a bathroom shelf or a bag left in a car can quickly spoil a bottle.</p>
+<table><caption>Storage checklist</caption>
+<thead><tr><th>Do</th><th>Avoid</th></tr></thead><tbody>
+<tr><td>Keep the cap tightly closed after each use</td><td>Leaving the bottle open while you apply</td></tr>
+<tr><td>Store in a cool, dark drawer or cupboard</td><td>Windowsills, bathroom shelves, parked vehicles</td></tr>
+<tr><td>Use within the period shown after opening</td><td>Using a bottle long past its expiry date</td></tr>
+<tr><td>Wipe the dropper clean with a tissue</td><td>Letting the dropper touch your skin</td></tr></tbody></table>
+
+<h2>Common mistakes</h2>
+<ul><li><strong>Using too much.</strong> Two or three drops are enough for the whole face.</li><li><strong>Skipping sunscreen.</strong> Actives work best when you also protect the skin from sun.</li><li><strong>Judging after three days.</strong> Cosmetic changes, if any, take weeks.</li><li><strong>Mixing many new products together.</strong> If irritation appears you cannot tell the cause.</li></ul>
+
+<h2>When to stop and ask for help</h2>
+<p>Stop using the product if you notice persistent redness, itching, swelling or a rash. If symptoms are strong or do not settle, consult a qualified doctor or dermatologist. Cosmetic products are not intended to diagnose, treat or cure any condition. See our <a href="/pages/disclaimer">Disclaimer</a> for more.</p>
+<p>Explore the <a href="/shop?cat=Cosmetics">skincare range</a>, check the ingredient list and net quantity on each product page, and read our <a href="/guides/skincare-routine-indian-climate">skincare routine guide</a> to see where a serum fits into your day.</p>''',
+    ),
+    (
+        "aloe-vera-gel-guide",
+        "Aloe Vera Gel: Everyday Uses, Patch Testing and Storage",
+        "How to use aloe vera gel on face, body and hair, how to read the label, patch test safely, store it in hot weather and what to expect from a cosmetic gel.",
+        "Light hydration for face, body and hair, used the safe way.",
+        "LM-AV150-1.jpg",
+        f'''
+<p>Aloe vera gel is one of the most familiar products in an Indian household. It is cooling, light and easy to find, which is why people use it after sun, after shaving, as a light moisturiser and even on hair. This guide explains how to choose a good aloe gel, how to use it safely, and how to keep it fresh through hot summers and humid monsoons. It is cosmetic information, not medical advice.</p>
+<div class="keybox"><h3>In short</h3><ul>
+<li><strong>Best for:</strong> light hydration and a cooling feel on skin.</li>
+<li><strong>Patch test first,</strong> even though it is a familiar ingredient.</li>
+<li><strong>Read the ingredient list:</strong> fragrance, colour and alcohol change how the gel feels.</li>
+<li><strong>Keep it cool and closed</strong> and use it within the period on the pack.</li></ul></div>
+
+<h2>What aloe vera gel is, and what it is not</h2>
+<p>Aloe vera gel is the clear, jelly-like substance from the leaf of the aloe plant, made into a cosmetic product with water, thickeners and preservatives. In skincare it is used as a lightweight, water-rich gel that feels soothing and non-greasy. It is a cosmetic product. It is not a medicine, and it should not be used as a replacement for treatment of burns, wounds or skin conditions. Results differ from person to person.</p>
+
+<h2>Ways to use it</h2>
+<table><caption>Common everyday uses of an aloe gel</caption>
+<thead><tr><th>Use</th><th>How to apply</th><th>Good to know</th></tr></thead><tbody>
+<tr><td>Light face moisturiser</td><td>Apply a thin layer after cleansing, then sunscreen in the morning</td><td>Suits oily and combination skin in humid months</td></tr>
+<tr><td>Cooling after sun exposure</td><td>Apply a thin layer on clean, unbroken skin</td><td>Seek medical advice for blistering or painful sunburn</td></tr>
+<tr><td>After shaving</td><td>Smooth a small amount over the area</td><td>Stop if it stings or itches</td></tr>
+<tr><td>Body hydration</td><td>Apply on slightly damp skin after bathing</td><td>Layer a cream over it in dry winters</td></tr>
+<tr><td>Hair and scalp</td><td>Use a small amount on damp ends or scalp before washing</td><td>Rinse well to avoid a sticky feel</td></tr>
+<tr><td>Under make-up</td><td>Let a thin layer dry before foundation</td><td>Too much can make make-up pill</td></tr></tbody></table>
+
+<h2>How to read the label</h2>
+<table><caption>What to check before you buy or use</caption>
+<thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Position of aloe in the ingredient list</td><td>Ingredients are listed from highest to lowest amount</td></tr>
+<tr><td>Fragrance and colour</td><td>These can irritate sensitive skin and are not needed for the gel to work</td></tr>
+<tr><td>Alcohol</td><td>High amounts may feel drying on some skin types</td></tr>
+<tr><td>Preservatives</td><td>A water-based gel needs them to stay safe to use</td></tr>
+<tr><td>Net quantity and batch details</td><td>Help you plan usage and identify the batch</td></tr>
+<tr><td>Expiry or period after opening</td><td>Tells you how long it stays fresh once opened</td></tr></tbody></table>
+
+<h2>Patch test before first use</h2>
+<ol class="steps">
+<li><strong>Pick a small spot,</strong> such as the inner forearm or behind the ear.</li>
+<li><strong>Apply a pea-sized amount</strong> and leave it for 24 hours without covering.</li>
+<li><strong>Look for a reaction.</strong> Redness, itching or swelling means you should wash it off and not use it on your face.</li>
+<li><strong>Proceed slowly.</strong> If skin looks normal, start with a thin layer once a day.</li></ol>
+<p>People with known allergies to plants in the lily family, or to any listed ingredient, should be especially careful and may wish to ask a doctor first.</p>
+
+<h2>Choosing aloe gel by season</h2>
+<table><caption>Adjusting how you use it through the year</caption>
+<thead><tr><th>Season</th><th>How to use it</th></tr></thead><tbody>
+<tr><td>Summer</td><td>Use it as a light moisturiser morning and evening, followed by sunscreen in the day</td></tr>
+<tr><td>Monsoon</td><td>Keep layers thin. Skin is already humid, and thick layers can feel sticky.</td></tr>
+<tr><td>Winter</td><td>Use aloe as a base layer and seal it with a cream or lotion</td></tr>
+<tr><td>Air-conditioned rooms</td><td>Reapply a thin layer in the evening if skin feels tight</td></tr></tbody></table>
+
+<h2>Storage and freshness</h2>
+<p>Water-based gels spoil faster than creams, especially in warm rooms. Keep the cap closed, store the tube or bottle away from sunlight and heat, and avoid dipping wet fingers into a jar. If the gel changes colour, smells sour or separates into watery layers, stop using it. Do not transfer it to an unclean container.</p>
+<table><caption>Signs a gel is no longer good to use</caption>
+<thead><tr><th>Sign</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Sour or unusual smell</td><td>Stop using it and discard</td></tr>
+<tr><td>Colour change or dark spots</td><td>Discard</td></tr>
+<tr><td>Watery separation or lumps that do not mix</td><td>Discard</td></tr>
+<tr><td>Product past its expiry</td><td>Do not use</td></tr></tbody></table>
+
+<h2>Who should be extra careful</h2>
+<p>Very sensitive skin, skin that is already irritated, and children's skin can react to ingredients that suit most adults. Keep gels away from the eyes and mouth, avoid use on broken or infected skin, and store them out of reach of children. If you are pregnant, nursing or under medical care, check with your doctor before adding a new cosmetic product to your routine. A simple routine with fewer products makes it easier to spot what does not suit you.</p>
+<h2>Common mistakes</h2>
+<ul><li>Treating it as a sunscreen. It is not, and it gives no sun protection.</li><li>Applying it to open wounds or severe burns.</li><li>Sharing the tube or jar with others.</li><li>Using a gel with strong fragrance on sensitive skin.</li></ul>
+<p>Ready to add it to your day? Browse the <a href="/shop?cat=Cosmetics">skincare range</a>, check ingredients and net quantity on each product page, and read the <a href="/guides/skincare-routine-indian-climate">skincare routine guide</a> to see how a gel fits with cleansing and sun care. Our <a href="/pages/disclaimer">Disclaimer</a> explains safe use of cosmetic products.</p>''',
+    ),
+    (
+        "cotton-tshirt-gsm-fit-and-care",
+        "Cotton T-Shirts: GSM, Fit and How to Make Them Last",
+        "Understand T-shirt GSM, cotton types, regular versus oversized fit, how to measure chest and length, and how to wash and dry cotton tees to prevent shrinking and fading.",
+        "What GSM means, which fit suits you and how to wash a tee.",
+        "LM-TEE-1.jpg",
+        f'''
+<p>A plain cotton T-shirt looks like the simplest garment you can buy, yet two tees at the same price can feel completely different after a month of wear. The difference usually comes down to fabric weight, the type of cotton, the cut and how the shirt is washed. This guide helps you read a product page like an expert, choose a fit that works for your body and climate, and keep your tees looking good for longer.</p>
+<div class="keybox"><h3>In short</h3><ul>
+<li><strong>GSM</strong> tells you how heavy the fabric is. Higher means thicker and sturdier, lower means airier.</li>
+<li><strong>Measure a tee you already like</strong> and compare it with the size chart.</li>
+<li><strong>Wash cold and inside out,</strong> and dry in shade.</li>
+<li><strong>Expect slight shrinkage</strong> in the first wash with 100% cotton.</li></ul></div>
+
+<h2>What GSM means</h2>
+<p>GSM stands for grams per square metre. It measures how much a square metre of fabric weighs. It is the quickest way to judge how a tee will feel before you buy it. Light fabric drapes and breathes, while heavy fabric holds its shape and feels more structured.</p>
+<table><caption>Fabric weight and what to expect</caption>
+<thead><tr><th>GSM</th><th>Feel</th><th>Best suited for</th></tr></thead><tbody>
+<tr><td>120 to 160</td><td>Very light, soft, can be see-through in pale colours</td><td>Peak summer, layering under shirts</td></tr>
+<tr><td>160 to 200</td><td>Light to medium, breathable, easy drape</td><td>Everyday wear in most Indian cities</td></tr>
+<tr><td>200 to 240</td><td>Medium to heavy, holds shape well</td><td>Cooler months, structured and oversized styles</td></tr>
+<tr><td>240 and above</td><td>Heavy and thick</td><td>Winter, streetwear looks</td></tr></tbody></table>
+
+<h2>Cotton types and weaves</h2>
+<table><caption>Common fabric terms on tee product pages</caption>
+<thead><tr><th>Term</th><th>Meaning</th><th>What it feels like</th></tr></thead><tbody>
+<tr><td>Single jersey</td><td>Standard knit used for most T-shirts</td><td>Soft, stretchy and light</td></tr>
+<tr><td>Combed cotton</td><td>Short fibres removed before spinning</td><td>Smoother and stronger than plain cotton</td></tr>
+<tr><td>Pre-shrunk</td><td>Treated to reduce shrinkage after washing</td><td>Keeps its size better</td></tr>
+<tr><td>Cotton blend</td><td>Cotton mixed with polyester or elastane</td><td>More stretch and fewer creases, but warmer</td></tr></tbody></table>
+
+<h2>Choosing your fit</h2>
+<p>Fit affects comfort as much as fabric. Regular fits follow the body with a little ease. Relaxed and oversized fits are cut wider through the body and sleeves and drop at the shoulder. In a hot climate a relaxed cut can feel cooler because air moves around the body.</p>
+<table><caption>Fit styles compared</caption>
+<thead><tr><th>Fit</th><th>How it looks</th><th>If you are between sizes</th></tr></thead><tbody>
+<tr><td>Slim</td><td>Close to the body, shorter sleeve</td><td>Go one size up</td></tr>
+<tr><td>Regular</td><td>Comfortable ease, straight cut</td><td>Choose the size that matches your chest</td></tr>
+<tr><td>Relaxed or oversized</td><td>Wide chest, dropped shoulder</td><td>Go one size down if you want a neater look</td></tr></tbody></table>
+
+<h2>How to measure for the right size</h2>
+<ol class="steps">
+<li><strong>Take a tee that fits you well</strong> and lay it flat on a bed.</li>
+<li><strong>Measure the chest.</strong> Measure straight across from one underarm seam to the other, then double the number.</li>
+<li><strong>Measure the length</strong> from the highest point of the shoulder to the bottom hem.</li>
+<li><strong>Compare</strong> these numbers with the garment chart on the product page and in our <a href="/size-guide">size guide</a>.</li></ol>
+<p>Our size guide lists the body measurement you would fit and the garment chest of the shirt. For a relaxed fit, the garment chest is larger than your body chest on purpose.</p>
+
+<h2>Choosing a tee by season</h2>
+<table><caption>Matching fabric weight to the weather</caption>
+<thead><tr><th>Season</th><th>Suggested weight</th><th>Why</th></tr></thead><tbody>
+<tr><td>Summer and humid coast</td><td>140 to 180 GSM</td><td>Light fabric dries quickly and feels cooler</td></tr>
+<tr><td>Monsoon</td><td>160 to 200 GSM</td><td>Medium weight is less clingy when damp</td></tr>
+<tr><td>North Indian winter</td><td>200 GSM and above</td><td>Heavier tees layer well under a jacket or shirt</td></tr></tbody></table>
+
+<h2>Colour and print choices</h2>
+<p>White and pastel shades look fresh but show sweat and stains more easily and can look sheer in lighter fabric. Dark colours hide marks but can fade faster in strong sun. Printed designs last longer if washed inside out and never ironed directly on the print.</p>
+
+<h2>How to wash and care for cotton tees</h2>
+<table><caption>Wash, dry and store</caption>
+<thead><tr><th>Step</th><th>Do this</th><th>Avoid</th></tr></thead><tbody>
+<tr><td>Sorting</td><td>Separate whites, lights and darks. Wash new dark tees alone the first few times.</td><td>Washing new colours with whites</td></tr>
+<tr><td>Washing</td><td>Cold or lukewarm water, mild detergent, inside out</td><td>Hot water and strong bleach</td></tr>
+<tr><td>Drying</td><td>Dry in shade, flat or on a wide hanger</td><td>Direct strong sun and hot tumble dryers</td></tr>
+<tr><td>Ironing</td><td>Medium heat, inside out, away from prints</td><td>High heat on prints or logos</td></tr>
+<tr><td>Storage</td><td>Fold neatly once fully dry</td><td>Hanging heavy tees for long, which stretches shoulders</td></tr></tbody></table>
+
+<h2>Solving common tee problems</h2>
+<table><caption>Common problems and fixes</caption>
+<thead><tr><th>Problem</th><th>Likely cause</th><th>What to try</th></tr></thead><tbody>
+<tr><td>Neckline stretches</td><td>Pulling over the head, hanging on thin hangers</td><td>Fold instead of hanging and avoid stretching</td></tr>
+<tr><td>Colour fades</td><td>Hot water, harsh detergent, strong sun</td><td>Wash cold, inside out and dry in shade</td></tr>
+<tr><td>Shirt shrinks</td><td>High heat or tumble drying</td><td>Air dry and size up if between sizes</td></tr>
+<tr><td>Pilling</td><td>Rubbing against rough items</td><td>Wash inside out and separately from jeans and towels</td></tr></tbody></table>
+
+<h2>Before you order</h2>
+<p>Check the GSM, fabric and care label on the product page, compare measurements with a tee you own, and read the exchange rules in our <a href="/pages/refund-policy">Refund and Returns Policy</a>. Garments can be exchanged within 7 days of delivery if they are unused and unwashed with tags intact. Browse our <a href="/shop?cat=Garments">garments collection</a> and see the <a href="/guides/choosing-kurta-fit-and-fabric">kurta fit guide</a> for more on fabric and care.</p>''',
+    ),
+    (
+        "choosing-slides-and-sandals",
+        "Slides and Sandals: How to Choose Comfortable Everyday Pairs",
+        "A practical guide to choosing slides and sandals in India: foot-length sizing, footbed support, EVA and rubber soles, grip, strap fit, cleaning and when to replace them.",
+        "Sizing, footbed, sole material and care for daily slides.",
+        "LM-SLIDE-1.jpg",
+        f'''
+<p>Slides and sandals are the most worn footwear in India, from the morning walk to the evening market run. They look simple, but a poor pair can cause sore heels, blisters between the toes and aching arches. A good pair can feel almost invisible. This guide covers sizing, footbed shape, sole materials, grip and straps, and how to clean and replace your pair.</p>
+<div class="keybox"><h3>In short</h3><ul>
+<li><strong>Fit the foot, not the number:</strong> measure your foot length in centimetres.</li>
+<li><strong>Heel should sit inside the footbed,</strong> with toes not hanging over the edge.</li>
+<li><strong>Soft EVA is light.</strong> Rubber is more durable. Check grip for wet floors.</li>
+<li><strong>Clean often</strong> and replace when the footbed or tread is worn.</li></ul></div>
+
+<h2>Start with the right size</h2>
+<p>Slides have no laces to adjust, so size matters more than in sneakers. Measure your foot as described in our <a href="/guides/sneaker-fit-and-care">sneaker fit guide</a>: heel against a wall, mark the longest toe and measure in centimetres. Use the larger foot.</p>
+<table><caption>UK/India size and foot length</caption>
+<thead><tr><th>UK/India size</th><th>Foot length (cm, approx.)</th></tr></thead><tbody>
+<tr><td>6</td><td>24.1</td></tr>
+<tr><td>7</td><td>25.0</td></tr>
+<tr><td>8</td><td>25.9</td></tr>
+<tr><td>9</td><td>26.7</td></tr>
+<tr><td>10</td><td>27.6</td></tr></tbody></table>
+<p>For an open-toe slide, a small gap of up to about half a centimetre behind the heel is normal, but your toes should never hang over the front of the footbed. If you fall between sizes, pick the larger one, because a slide that is too short pushes the toes off the edge with every step.</p>
+
+<h2>What makes a footbed comfortable</h2>
+<table><caption>Footbed features and why they matter</caption>
+<thead><tr><th>Feature</th><th>What it does</th><th>Look for</th></tr></thead><tbody>
+<tr><td>Contoured arch</td><td>Supports the middle of the foot</td><td>A gentle curve rather than a flat board</td></tr>
+<tr><td>Heel cup</td><td>Keeps the heel centred</td><td>A shallow raised edge at the back</td></tr>
+<tr><td>Cushioning</td><td>Absorbs impact on hard floors</td><td>Soft but not so squishy that it collapses</td></tr>
+<tr><td>Textured top</td><td>Reduces slipping of a damp foot</td><td>Light ridges or patterns on the surface</td></tr></tbody></table>
+
+<h2>Sole materials compared</h2>
+<table><caption>Common materials used in slides and sandals</caption>
+<thead><tr><th>Material</th><th>Feel</th><th>Strengths</th><th>Trade-offs</th></tr></thead><tbody>
+<tr><td>EVA foam</td><td>Light, soft, cushioned</td><td>Easy on the feet, quick drying, low weight</td><td>Can compress and wear faster with heavy use</td></tr>
+<tr><td>Natural or synthetic rubber</td><td>Firmer, more grip</td><td>Durable outsole and good traction</td><td>Heavier than EVA</td></tr>
+<tr><td>PU footbed</td><td>Medium, supportive</td><td>Holds shape well</td><td>Can be less breathable</td></tr>
+<tr><td>Leather straps</td><td>Soft after wear</td><td>Looks formal and moulds to the foot</td><td>Needs care in the rain</td></tr></tbody></table>
+
+<h2>Check the grip and the straps</h2>
+<p>Look at the underside. A deep, patterned tread grips better on wet bathroom tiles and monsoon roads than a smooth sole. Straps should lie flat without pressing on the top of the foot. Run a finger inside the strap area to feel for rough seams or edges, which cause rubbing in hot weather.</p>
+<table><caption>Strap and fit checklist</caption>
+<thead><tr><th>Check</th><th>Good sign</th><th>Warning sign</th></tr></thead><tbody>
+<tr><td>Strap width</td><td>Wide enough to spread pressure</td><td>Thin strap that digs in</td></tr>
+<tr><td>Strap position</td><td>Sits over the middle of the foot</td><td>Slips toward the toes or ankle</td></tr>
+<tr><td>Inside edges</td><td>Smooth and soft</td><td>Rough edges or stiff seams</td></tr>
+<tr><td>Walking test</td><td>Foot stays centred</td><td>Foot slides forward on every step</td></tr></tbody></table>
+
+<h2>Where slides work and where they do not</h2>
+<p>Slides are great for home, short errands, beaches and hotels. They are not ideal for long walks, climbing stairs quickly, riding a scooter or crossing busy roads, because the foot is not held at the heel. For these, choose a closed shoe or a sandal with a back strap.</p>
+
+<h2>Wet floors and the monsoon</h2>
+<p>Most slips happen on smooth, wet surfaces such as bathroom tiles, polished stone and temple steps. Foam slides can become slippery when soapy water coats the tread, so rinse them before you step on a wet floor and replace pairs whose tread has worn smooth. During the monsoon, pick a quick-drying material, avoid leather straps in heavy rain and let each pair dry fully before you wear it again. Wet footwear that stays damp for days can develop an odour and irritate the skin between the toes.</p>
+<h2>A short buying checklist</h2>
+<ul><li>Foot length matches the size chart, with toes inside the footbed.</li><li>The footbed has a gentle arch and a shallow heel cup.</li><li>The tread is deep enough for wet floors.</li><li>Straps are smooth on the inside and sit flat.</li><li>You know the exchange window before you order.</li></ul>
+
+<h2>Cleaning and care</h2>
+<table><caption>How to clean slides</caption>
+<thead><tr><th>Step</th><th>How</th></tr></thead><tbody>
+<tr><td>Rinse</td><td>Wash off dust and sand with plain water</td></tr>
+<tr><td>Scrub gently</td><td>Use a soft brush with a little mild soap on the footbed and the sole</td></tr>
+<tr><td>Rinse again</td><td>Remove all soap so the surface does not turn slippery</td></tr>
+<tr><td>Dry</td><td>Air dry in shade. Strong sun and heaters can warp foam.</td></tr></tbody></table>
+
+<h2>When to replace them</h2>
+<ul><li>The footbed has flattened or your foot leaves deep marks that do not recover.</li><li>The tread under the heel or ball of the foot is smooth.</li><li>The straps stretch or the footbed edges crack.</li><li>Your feet or knees ache after wearing them for a short time.</li></ul>
+<p>Browse our <a href="/shop?cat=Footwear">footwear range</a>, check the size notes on each product page and review the exchange rules in our <a href="/pages/refund-policy">Refund and Returns Policy</a> before you order. Footwear can be exchanged within 7 days of delivery if it is unused and has its tags and box.</p>''',
+    ),
+    (
+        "monsoon-care-skin-clothes-footwear",
+        "Monsoon Care: Skin, Clothes and Footwear in the Rainy Season",
+        "A practical monsoon care guide for India: lightweight skincare, drying cotton clothes properly, preventing odour and fungus, and caring for slides and sneakers in humid weather.",
+        "Keep skin, wardrobe and shoes fresh through humid rainy weeks.",
+        "LM-SLIDE-2.jpg",
+        f'''
+<p>The monsoon brings relief from the heat and then a new set of small problems. Skin feels sticky yet tight, clothes never quite dry, shoes smell, and a damp corner of a cupboard can grow mould overnight. None of this needs special products. It needs a few changes in habit. This guide covers skin, clothing and footwear so that you can stay comfortable from the first showers to the last humid week of September.</p>
+<div class="keybox"><h3>In short</h3><ul>
+<li><strong>Skin:</strong> lighter textures, gentle cleansing and daily sunscreen even on cloudy days.</li>
+<li><strong>Clothes:</strong> wash promptly, dry fully and never fold damp cotton.</li>
+<li><strong>Footwear:</strong> rotate pairs, dry slowly in shade and keep the insides clean.</li>
+<li><strong>Storage:</strong> airy cupboards and moisture absorbers keep mould away.</li></ul></div>
+
+<h2>Why the monsoon is hard on skin, clothes and shoes</h2>
+<p>Humidity above 70 percent slows evaporation. Sweat stays on the skin, clothes take much longer to dry, and shoes stay damp from the inside. Warmth and moisture together are exactly what bacteria and fungi like, which is why odour and mould show up most in this season.</p>
+
+<h2>Skin care in humid weather</h2>
+<table><caption>A lighter routine for monsoon skin</caption>
+<thead><tr><th>Step</th><th>What to do</th><th>Why</th></tr></thead><tbody>
+<tr><td>Cleanse</td><td>Gentle cleanser, twice a day, and once more after getting drenched in rain</td><td>Removes sweat and city dirt without stripping skin</td></tr>
+<tr><td>Hydrate</td><td>Switch to a gel or aloe-based moisturiser</td><td>Light texture feels comfortable in sticky weather</td></tr>
+<tr><td>Treat</td><td>Keep to one serum you already know suits you</td><td>Skin can be reactive when humidity and sweat are high</td></tr>
+<tr><td>Protect</td><td>Broad-spectrum sunscreen SPF 30 or higher every morning</td><td>UV rays still reach you through clouds</td></tr></tbody></table>
+<p>Dry your skin well after rain, especially skin folds, behind the ears and between the toes. Change out of wet clothes soon rather than letting them dry on you. Rain water can carry dirt, so rinse your face with plain water and cleanse when you get home. If you notice itchy, red patches or a spreading rash, see a doctor rather than trying more products.</p>
+
+<h2>Looking after clothes</h2>
+<table><caption>Monsoon laundry habits</caption>
+<thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Musty smell after drying</td><td>Clothes stayed damp for too long</td><td>Wash in a rinse of water with a cup of white vinegar, then dry fully</td></tr>
+<tr><td>Slow drying</td><td>Humid, still air</td><td>Hang under a fan, spread clothes with space between them</td></tr>
+<tr><td>White spots in cupboards</td><td>Mould from damp fabric</td><td>Never store damp clothes. Air the cupboard on dry hours.</td></tr>
+<tr><td>Colour running</td><td>New dark clothes washed with lights</td><td>Wash separately and in cold water</td></tr></tbody></table>
+<p>Cotton is a good monsoon fabric because it absorbs sweat, but it dries slowly. Lighter weights such as thin cotton kurtas and tees dry faster than heavy ones. Wash clothes the same day when possible and iron them when slightly damp to remove moisture and wrinkles. For tips on fabric weight and care, see our guides to <a href="/guides/cotton-tshirt-gsm-fit-and-care">cotton tees</a> and <a href="/guides/choosing-kurta-fit-and-fabric">kurtas</a>.</p>
+
+<h2>Footwear in the rain</h2>
+<table><caption>Which footwear suits wet days</caption>
+<thead><tr><th>Footwear</th><th>Rain suitability</th><th>Care tip</th></tr></thead><tbody>
+<tr><td>EVA or rubber slides</td><td>Good</td><td>Rinse mud off and dry in shade</td></tr>
+<tr><td>Knit sneakers</td><td>Fair for light showers</td><td>Stuff with paper and let them air dry for a full day</td></tr>
+<tr><td>Leather shoes and straps</td><td>Poor</td><td>Keep for dry days or protect with a suitable leather care product</td></tr>
+<tr><td>Canvas shoes</td><td>Fair</td><td>Dry thoroughly to prevent mould and odour</td></tr></tbody></table>
+<p>Rotate between two pairs so that each pair gets a full day to dry. Remove insoles after heavy rain, wipe them and let them dry separately. Never place wet shoes in direct sun, on a heater or in a hot car, because heat can warp foam and weaken glue. Our guides to <a href="/guides/sneaker-fit-and-care">sneaker care</a> and <a href="/guides/choosing-slides-and-sandals">slides</a> have more detail.</p>
+
+<h2>Hair, scalp and feet</h2>
+<p>Rain water mixed with city air can leave hair and scalp feeling dirty. Shampoo as soon as you can after getting soaked, and dry the scalp properly instead of tying wet hair up. Feet need the same attention: wash them after wet days, dry between the toes and change socks when they are damp. Persistent itching, peeling or a bad odour that does not improve with simple hygiene is worth showing to a doctor.</p>
+
+<h2>Preventing mould and smell at home</h2>
+<ul><li>Open cupboards for an hour on dry, sunny days.</li><li>Use moisture absorbers or a small cloth bag of dry rice or silica gel in cupboards.</li><li>Do not store clothes in plastic bags while they are slightly damp.</li><li>Keep shoes away from bathroom corners and damp walls.</li><li>Wipe wardrobes and shoe racks with a dry cloth once a week.</li></ul>
+
+<h2>A monsoon checklist</h2>
+<table><caption>Quick daily and weekly checks</caption>
+<thead><tr><th>When</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Daily</td><td>Cleanse, sunscreen, change out of wet clothes, dry feet well</td></tr>
+<tr><td>After each rain outing</td><td>Rinse shoes, remove insoles, dry clothes fully</td></tr>
+<tr><td>Weekly</td><td>Air the cupboard, wash bed linen and towels, check for musty smells</td></tr>
+<tr><td>Monthly</td><td>Review cosmetic products for odd smell, colour change or separation</td></tr></tbody></table>
+<p>Browse the <a href="/shop">full shop</a> for skincare, garments and footwear that suit the season, and read the product page details before ordering. Cosmetic information here is general guidance. See our <a href="/pages/disclaimer">Disclaimer</a> for safe-use advice.</p>''',
+    ),
+    (
+        "how-to-read-skincare-labels-india",
+        "How to Read a Skincare Label in India",
+        "Learn how to read skincare labels in India: ingredient order, net quantity, MRP, batch number, manufacturing and expiry dates, marketer details, claims and the PAO symbol.",
+        "Ingredients, batch, expiry, MRP and what claims really mean.",
+        "LM-GLOW-1.jpg",
+        f'''
+<p>A skincare box is crowded with words: bold claims on the front, tiny print on the back, symbols that most people have never learned to read. Knowing what each detail means helps you choose better, avoid products that do not suit you and spot packaging that is missing information. This guide walks through a typical label found on cosmetics sold in India and explains what to check before you buy and before you use.</p>
+<div class="keybox"><h3>In short</h3><ul>
+<li><strong>Ingredients are listed from highest to lowest amount.</strong></li>
+<li><strong>Look for batch number, manufacture or expiry date, MRP and marketer details.</strong></li>
+<li><strong>The open-jar symbol</strong> tells you how long a product stays good after opening.</li>
+<li><strong>Front-of-pack claims</strong> are marketing, so check the back too.</li></ul></div>
+
+<h2>Information a label should carry</h2>
+<p>Packaged cosmetics sold in India are expected to show a set of basic details. Having them on the pack helps you trace the product, use it properly and complain if something goes wrong.</p>
+<table><caption>Key details on a cosmetic pack</caption>
+<thead><tr><th>Detail</th><th>What it tells you</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Product name and type</td><td>What the product is, such as a serum or a gel</td><td>Helps you place it correctly in a routine</td></tr>
+<tr><td>Net quantity</td><td>Content in grams or millilitres</td><td>Lets you compare value across sizes</td></tr>
+<tr><td>MRP</td><td>Maximum retail price including taxes</td><td>Sellers should not charge more than MRP</td></tr>
+<tr><td>Batch number</td><td>Identifies the production lot</td><td>Needed to trace or report a faulty batch</td></tr>
+<tr><td>Manufacturing and expiry date</td><td>When it was made and how long it stays good</td><td>Avoid products near or past expiry</td></tr>
+<tr><td>Manufacturer or marketer name and address</td><td>Who is responsible for the product</td><td>Tells you who to contact</td></tr>
+<tr><td>Country of origin</td><td>Where the product was made</td><td>Required information for buyers</td></tr>
+<tr><td>Customer care details</td><td>Phone or email for complaints</td><td>Makes it easy to raise an issue</td></tr></tbody></table>
+
+<h2>How to read the ingredient list</h2>
+<p>Ingredients are listed in descending order of amount, using standard names. Anything below about one percent can appear in any order. So an ingredient shown in big letters on the front but listed near the end of the back list is present in small amounts.</p>
+<table><caption>What common label terms mean</caption>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Aqua</td><td>Water, usually the first ingredient in gels and serums</td></tr>
+<tr><td>Glycerin</td><td>A common humectant that draws water to the skin surface</td></tr>
+<tr><td>Parfum or fragrance</td><td>A scent mix. It can irritate sensitive skin.</td></tr>
+<tr><td>Phenoxyethanol and similar</td><td>Preservatives that keep water-based products safe</td></tr>
+<tr><td>Alcohol denat.</td><td>A drying alcohol used for texture and quick drying</td></tr>
+<tr><td>Cetyl or stearyl alcohol</td><td>Fatty alcohols that soften skin and thicken products</td></tr></tbody></table>
+
+<h2>Understanding the period after opening</h2>
+<p>A small open-jar symbol with a number and the letter M, such as 12M, tells you the number of months the product stays good after you open it. It is separate from the printed expiry date. Write the date you opened the product on the pack if you tend to forget.</p>
+<table><caption>Common symbols on cosmetic packs</caption>
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Open jar with 6M or 12M</td><td>Use within 6 or 12 months after opening</td></tr>
+<tr><td>Open book with an i</td><td>Read the instructions or leaflet inside</td></tr>
+<tr><td>Green dot</td><td>Vegetarian product marking used on Indian packs</td></tr>
+<tr><td>Recycling symbols</td><td>Packaging material, not a claim about the product</td></tr></tbody></table>
+
+<h2>Reading claims carefully</h2>
+<table><caption>Marketing words and how to treat them</caption>
+<thead><tr><th>Claim</th><th>What to remember</th></tr></thead><tbody>
+<tr><td>Natural or herbal</td><td>Not a legal guarantee of safety. Natural ingredients can still irritate.</td></tr>
+<tr><td>Dermatologically tested</td><td>Tells you a test was done, not that it will suit your skin</td></tr>
+<tr><td>Suitable for all skin types</td><td>A general statement. A patch test is still wise.</td></tr>
+<tr><td>Clinically proven</td><td>Look for details of the study and the result rather than the phrase itself</td></tr>
+<tr><td>Instant results</td><td>Cosmetic effects take time and vary between people</td></tr></tbody></table>
+
+<h2>A five-step label check before you buy</h2>
+<ol class="steps">
+<li><strong>Check the dates.</strong> Make sure the expiry is comfortably far away.</li>
+<li><strong>Check the ingredient list</strong> for anything you know you react to.</li>
+<li><strong>Check the price.</strong> It should not exceed the MRP printed on the pack.</li>
+<li><strong>Check the seal.</strong> The pack should arrive sealed and undamaged.</li>
+<li><strong>Check contact details.</strong> A brand that is easy to contact is easier to trust.</li></ol>
+
+<h2>Buying cosmetics online</h2>
+<p>When you shop online you cannot hold the pack, so the product page should do the job for you. Look for the net quantity, MRP, country of origin, marketer details and a clear ingredient list on the page. Photos should show the front and back of the pack. Be careful with listings that hide the batch or expiry details, offer prices far below the MRP, or have no contact information for the seller. When the parcel arrives, check the seal and the expiry before use, and record an unboxing video in case you need to raise a problem.</p>
+
+<h2>What to do if a product causes a reaction</h2>
+<p>Stop using it at once, wash the area with plain water and keep the pack, because the batch number helps with any complaint. Seek medical help for swelling, breathing trouble or a spreading rash. Tell the seller or brand using the contact details on the pack. If you bought from us, follow the steps in our <a href="/pages/refund-policy">Refund and Returns Policy</a>, including the unboxing video requirement.</p>
+
+<h2>Where to go from here</h2>
+<p>Each product page on our store lists the net quantity, MRP, country of origin and marketer details. Browse the <a href="/shop?cat=Cosmetics">skincare range</a>, read our <a href="/guides/vitamin-c-serum-guide">Vitamin C serum guide</a> and <a href="/guides/aloe-vera-gel-guide">aloe gel guide</a>, and see our <a href="/pages/disclaimer">Disclaimer</a> for general safe-use guidance.</p>''',
+    ),
 ]
 
 guide_cards = ""
@@ -1260,7 +1675,7 @@ legal(
     f"LUUMIYA shipping policy by {SELLER_NAME} ({SELLER_ADDRESS}): 1-3 day dispatch, pan-India delivery estimates, free shipping above ₹999, COD rules, order tracking and undelivered parcels.",
     "Shipping policy",
     f'''
-<p>This policy explains how <strong>LUUMIYA ({SELLER_NAME}, {SELLER_ADDRESS})</strong> packs, ships and delivers your order, what it costs, how you can track it and what happens if a delivery does not go as planned. It applies to every order placed on luumiya.com, whether you pay online or choose cash on delivery.</p>
+<p>This policy explains how <strong>LUUMIYA ({SELLER_NAME}, {SELLER_ADDRESS})</strong> packs, ships and delivers your order, what it costs, how you can track it and what happens if a delivery does not go as planned. It applies to every order placed on shop.luumiya.com, whether you pay online or choose cash on delivery.</p>
 <div class="keybox"><h3>Shipping at a glance</h3><ul>
 <li><strong>Dispatch:</strong> within 1 to 3 business days of order confirmation.</li>
 <li><strong>Delivery:</strong> usually 3 to 8 business days after dispatch, depending on your location.</li>
@@ -1410,7 +1825,7 @@ legal(
     f"Terms and conditions for shopping at LUUMIYA ({SELLER_ADDRESS}): orders, GST-inclusive pricing, Razorpay & COD payment, delivery, mandatory unboxing video returns and Indian law.",
     "Terms and conditions",
     f'''
-<p>These terms govern your use of luumiya.com and your purchases from <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}), trading as <strong>LUUMIYA</strong> ("we", "us"). By browsing the website, creating an account or placing an order you agree to them, together with our <a href="/pages/privacy-policy">Privacy Policy</a>, <a href="/pages/shipping-policy">Shipping Policy</a> and <a href="/pages/refund-policy">Refund and Returns Policy</a>.</p>
+<p>These terms govern your use of shop.luumiya.com and your purchases from <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}), trading as <strong>LUUMIYA</strong> ("we", "us"). By browsing the website, creating an account or placing an order you agree to them, together with our <a href="/pages/privacy-policy">Privacy Policy</a>, <a href="/pages/shipping-policy">Shipping Policy</a> and <a href="/pages/refund-policy">Refund and Returns Policy</a>.</p>
 <div class="keybox"><h3>Summary of key terms</h3><table><thead><tr><th>Topic</th><th>In brief</th></tr></thead><tbody>
 <tr><td>Eligibility</td><td>Adults aged 18 or over, signed in with an account</td></tr>
 <tr><td>Prices</td><td>In rupees, inclusive of GST</td></tr>
@@ -1481,7 +1896,7 @@ legal(
     f"How LUUMIYA ({SELLER_ADDRESS}) collects, uses, stores and protects your personal data under the IT Act 2000 and DPDP Act 2023, including cookies, Razorpay and Google AdSense.",
     "Privacy policy",
     f'''
-<p>This policy explains how <strong>{SELLER_NAME}</strong> ("we", "us"), based in {SELLER_ADDRESS}, which operates the <strong>LUUMIYA</strong> store at luumiya.com, handles your personal data. We follow the Information Technology Act, 2000, the rules made under it and the Digital Personal Data Protection Act, 2023. We collect only what we need to run the store and we do not sell your personal data.</p>
+<p>This policy explains how <strong>{SELLER_NAME}</strong> ("we", "us"), based in {SELLER_ADDRESS}, which operates the <strong>LUUMIYA</strong> store at shop.luumiya.com, handles your personal data. We follow the Information Technology Act, 2000, the rules made under it and the Digital Personal Data Protection Act, 2023. We collect only what we need to run the store and we do not sell your personal data.</p>
 <div class="keybox"><h3>Privacy at a glance</h3><ul>
 <li>We collect order, account and support details to fulfil your purchase.</li>
 <li>Payment details are handled by Razorpay and never stored by us.</li>
@@ -1556,14 +1971,14 @@ legal(
     f"LUUMIYA cookie policy by {SELLER_NAME} ({SELLER_CITY}, {SELLER_STATE}): what essential browser storage and cookies we use for cart, Firebase login, Razorpay checkout and Google AdSense, and how to manage your preferences.",
     "Cookie policy",
     f'''
-<p>This page explains the cookies and browser storage used on luumiya.com, operated by <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}). Cookies are small text files stored by your browser, while local storage keeps small pieces of data on your device. We use both to keep the store working and, if you allow it, to show advertising. You can change your choice at any time with the <strong>Cookie settings</strong> link in the footer.</p>
+<p>This page explains the cookies and browser storage used on shop.luumiya.com, operated by <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}). Cookies are small text files stored by your browser, while local storage keeps small pieces of data on your device. We use both to keep the store working and, if you allow it, to show advertising. You can change your choice at any time with the <strong>Cookie settings</strong> link in the footer.</p>
 <div class="keybox"><h3>Cookies at a glance</h3><ul>
 <li>Essential storage keeps your bag, sign-in and checkout working.</li>
 <li>Advertising cookies are used only on content pages and follow your choice.</li>
 <li>You can change or withdraw your choice at any time.</li></ul></div>
 
 <h2>What we use</h2>
-<table><caption>Cookies and storage items on luumiya.com</caption>
+<table><caption>Cookies and storage items on shop.luumiya.com</caption>
 <thead><tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr></thead><tbody>
 <tr><td>luumiya_cart_v2</td><td>Essential (local storage)</td><td>Remembers items in your bag</td><td>Until you clear it</td></tr>
 <tr><td>luumiya_consent</td><td>Essential (local storage)</td><td>Remembers your cookie choice</td><td>Until you clear it</td></tr>
@@ -1603,7 +2018,7 @@ legal(
 <p>You can block or delete cookies in your browser settings. If you clear local storage, your bag will be emptied and you may need to sign in again. Blocking essential storage may stop the bag and checkout from working.</p>
 
 <h2>Questions people often ask</h2>
-<table><caption>Common questions about cookies on luumiya.com</caption>
+<table><caption>Common questions about cookies on shop.luumiya.com</caption>
 <thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
 <tr><td>Will my bag be lost if I decline advertising cookies?</td><td>No. The bag uses essential storage, which works whatever you choose for advertising.</td></tr>
 <tr><td>Do you see my card or UPI details?</td><td>No. Payment details are entered on Razorpay's secure page and are never stored by us.</td></tr>
@@ -1627,7 +2042,7 @@ legal(
     f"LUUMIYA disclaimer by {SELLER_NAME} ({SELLER_ADDRESS}): product information, colour and size variation, cosmetic skincare usage, advertising disclosure, external links and limitation of liability.",
     "Disclaimer",
     f'''
-<p>The content on luumiya.com, operated by <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}), including product pages and <a href="/guides">guides</a>, is provided for general information only. We work to keep it accurate and up to date, but we make no warranty that it is complete or error-free. Please read this disclaimer together with our <a href="/pages/terms">Terms and Conditions</a>.</p>
+<p>The content on shop.luumiya.com, operated by <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}), including product pages and <a href="/guides">guides</a>, is provided for general information only. We work to keep it accurate and up to date, but we make no warranty that it is complete or error-free. Please read this disclaimer together with our <a href="/pages/terms">Terms and Conditions</a>.</p>
 <div class="keybox"><h3>Disclaimer at a glance</h3><table><thead><tr><th>Topic</th><th>In brief</th></tr></thead><tbody>
 <tr><td>Product images</td><td>For reference. Colour and texture may vary slightly.</td></tr>
 <tr><td>Skincare</td><td>Cosmetic use only. Not a medicine. Do a patch test.</td></tr>
@@ -1666,7 +2081,7 @@ legal(
 <p>Guides and articles on this site are educational. They are not medical, dermatological or other professional advice. Speak to a qualified professional about your specific situation.</p>
 
 <h2>Website availability and technical errors</h2>
-<p>We aim to keep luumiya.com available at all times, but we cannot promise uninterrupted access. The site may be unavailable during maintenance, upgrades or because of problems with our hosting, payment or courier providers. If an error affects your order, such as a payment that was debited without an order confirmation, contact us with your reference and we will investigate and correct it.</p>
+<p>We aim to keep shop.luumiya.com available at all times, but we cannot promise uninterrupted access. The site may be unavailable during maintenance, upgrades or because of problems with our hosting, payment or courier providers. If an error affects your order, such as a payment that was debited without an order confirmation, contact us with your reference and we will investigate and correct it.</p>
 <h2>Accuracy of guides and size charts</h2>
 <p>Our guides, ingredient notes, size charts and care tips are prepared in good faith from general knowledge and product specifications. They are updated from time to time, and a chart can never replace a measurement of your own body or foot. When in doubt, measure yourself, compare with the product page and contact us before you order.</p>
 

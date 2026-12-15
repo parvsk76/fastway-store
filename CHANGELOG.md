@@ -1,3 +1,10 @@
+# Move to shop.luumiya.com (15 Dec 2026)
+- SITE_URL, all canonicals, OpenGraph/schema, sitemap.xml, robots.txt and llms.txt now use https://shop.luumiya.com.
+- Razorpay worker: https://shop.luumiya.com added as first allowed origin (old origins kept for other sites).
+- AdSense hooks kept but disabled (ADSENSE_CLIENT empty).
+- 6 new guides (800+ words each): Vitamin C serum, aloe vera gel, cotton T-shirts, slides and sandals, monsoon care, reading skincare labels.
+- redirects/: 301 rules for the old luumiya.com host.
+
 # Optimisation & SEO fixes (9 Dec 2026)
 
 ## Indexing / SEO

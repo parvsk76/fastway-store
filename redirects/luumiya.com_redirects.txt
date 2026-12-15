@@ -1,0 +1,48 @@
+# Cloudflare Pages `_redirects` for the NEW luumiya.com site (the tool/content site).
+# Put these lines in that site's `_redirects` file, ABOVE any other rules.
+# They send old store URLs to https://shop.luumiya.com with a 301 (permanent).
+# Cloudflare Pages keeps the query string (?cat=Garments, ?id=...) on external redirects.
+# "luumiya.com/" itself is NOT redirected.
+
+# ---- Store pages
+/shop            https://shop.luumiya.com/shop            301
+/shop/*          https://shop.luumiya.com/shop/:splat     301
+/shop.html       https://shop.luumiya.com/shop            301
+/product         https://shop.luumiya.com/product         301
+/product/*       https://shop.luumiya.com/product/:splat  301
+/product.html    https://shop.luumiya.com/product         301
+/cart            https://shop.luumiya.com/cart            301
+/cart.html       https://shop.luumiya.com/cart            301
+/checkout        https://shop.luumiya.com/checkout        301
+/checkout.html   https://shop.luumiya.com/checkout        301
+/track           https://shop.luumiya.com/track           301
+/track.html      https://shop.luumiya.com/track           301
+/account         https://shop.luumiya.com/account         301
+/account.html    https://shop.luumiya.com/account         301
+/size-guide      https://shop.luumiya.com/size-guide      301
+/size-guide.html https://shop.luumiya.com/size-guide      301
+/admin           https://shop.luumiya.com/admin/          301
+/admin/*         https://shop.luumiya.com/admin/:splat    301
+
+# ---- Store guides
+/guides          https://shop.luumiya.com/guides          301
+/guides.html     https://shop.luumiya.com/guides          301
+/guides/*        https://shop.luumiya.com/guides/:splat   301
+
+# ---- Store policies (store-specific)
+/pages/shipping-policy        https://shop.luumiya.com/pages/shipping-policy  301
+/pages/shipping-policy.html   https://shop.luumiya.com/pages/shipping-policy  301
+/pages/refund-policy          https://shop.luumiya.com/pages/refund-policy    301
+/pages/refund-policy.html     https://shop.luumiya.com/pages/refund-policy    301
+/faq                          https://shop.luumiya.com/faq                    301
+/faq.html                     https://shop.luumiya.com/faq                    301
+
+# ---- Shared pages: the new luumiya.com site needs its OWN versions of these
+# (AdSense requires them on every domain). Only enable the lines below if the new
+# site does NOT have these pages and you want the old URLs to land on the store copy.
+# /pages/terms            https://shop.luumiya.com/pages/terms           301
+# /pages/privacy-policy   https://shop.luumiya.com/pages/privacy-policy  301
+# /pages/cookie-policy    https://shop.luumiya.com/pages/cookie-policy   301
+# /pages/disclaimer       https://shop.luumiya.com/pages/disclaimer      301
+# /pages/contact          https://shop.luumiya.com/pages/contact         301
+# /about                  https://shop.luumiya.com/about                 301

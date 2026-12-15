@@ -1234,7 +1234,7 @@
         tax ? 'IGST: ₹' + ig.toFixed(2) : 'CGST: ₹' + cg.toFixed(2) + ' · SGST: ₹' + sg.toFixed(2)
       }</p><p><b>Amount in words:</b> ${esc(words(totalAmt))}</p>
       <p><small>Unit rate and amounts include GST. This is a computer generated invoice and does not require a signature. Goods once sold can be returned only as per the return policy at ${esc(
-        c.SITE_URL || 'https://luumiya.com'
+        c.SITE_URL || 'https://shop.luumiya.com'
       )}/pages/refund-policy.html. Subject to Kolkata jurisdiction.</small></p></div>`
     );
   }

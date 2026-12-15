@@ -5,7 +5,7 @@ if (!window.CONFIG) {
   window.CONFIG = {
     BRAND: 'LUUMIYA',
     LEGAL_NAME: 'Vaani Trading',
-    SITE_URL: 'https://luumiya.com',
+    SITE_URL: 'https://shop.luumiya.com',
 
     /* Seller / contact details (footer, policies, invoices me dikhte hain).
        Khali chhodne par wo line site par chhup jaati hai. */

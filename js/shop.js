@@ -255,7 +255,7 @@
           </div>`;
         UI.setMeta(p.title + ' | LUUMIYA', p.desc.slice(0, 155));
         try { /* each product gets its own canonical URL so /product?id=... pages are not merged into one */
-          const cu = ((window.CONFIG && CONFIG.SITE_URL) || 'https://luumiya.com') + '/product?id=' + encodeURIComponent(p.id);
+          const cu = ((window.CONFIG && CONFIG.SITE_URL) || 'https://shop.luumiya.com') + '/product?id=' + encodeURIComponent(p.id);
           let c = document.querySelector('link[rel="canonical"]'); if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); } c.href = cu;
           const og = document.querySelector('meta[property="og:url"]'); if (og) og.content = cu;
         } catch (_) {}

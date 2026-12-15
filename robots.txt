@@ -5,4 +5,4 @@ Disallow: /cart
 Disallow: /checkout
 Disallow: /account
 
-Sitemap: https://luumiya.com/sitemap.xml
+Sitemap: https://shop.luumiya.com/sitemap.xml
