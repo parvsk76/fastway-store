@@ -1,5 +1,5 @@
 /*!
- * LUUMIYA Store - cookie consent, Google Consent Mode v2 defaults and optional
+ * Fastway Store - cookie consent, Google Consent Mode v2 defaults and optional
  * morning + evening reminder notifications.
  * AdSense slots/scripts are loaded by js/ui.js (needs CONFIG.ADSENSE_CLIENT in js/config.js);
  * this file only stores the visitor's choice and tells Google about it.
@@ -8,8 +8,8 @@
 (function () {
   'use strict';
   var CFG = {
-    key: 'luumiya_consent_v2', legacyKey: 'luumiya_consent', cookie: 'luumiya_consent_v2', version: 2,
-    morning: [5, 12], evening: [16, 24], remindKey: 'luumiya_remind_v1'
+    key: 'fastway_consent_v2', legacyKey: 'fastway_consent', cookie: 'fastway_consent_v2', version: 2,
+    morning: [5, 12], evening: [16, 24], remindKey: 'fastway_remind_v1'
   };
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -44,14 +44,14 @@
   /* ---------- reminders ---------- */
   var MSG = {
     morning: [
-      ['Good morning from LUUMIYA', 'Browse skincare, cotton garments and footwear. Prices already include GST.', '/shop'],
+      ['Good morning from Fastway', 'Browse skincare, cotton garments and footwear. Prices already include GST.', '/shop'],
       ['A simple skincare routine', 'Read our four-step routine for humid summers and dry winters.', '/guides/skincare-routine-indian-climate'],
       ['Not sure about your size?', 'Check the size guide before you order, it takes a minute.', '/size-guide'],
-      ['Morning tip from LUUMIYA', 'Learn how to choose a kurta by fit, fabric and care.', '/guides/choosing-kurta-fit-and-fabric'],
+      ['Morning tip from Fastway', 'Learn how to choose a kurta by fit, fabric and care.', '/guides/choosing-kurta-fit-and-fabric'],
       ['Waiting on a parcel?', 'Track your order with your order ID and mobile number.', '/track']
     ],
     evening: [
-      ['Good evening from LUUMIYA', 'Take a relaxed look at footwear and garments for the week ahead.', '/shop'],
+      ['Good evening from Fastway', 'Take a relaxed look at footwear and garments for the week ahead.', '/shop'],
       ['Evening read', 'How to get the right sneaker fit and clean EVA soles properly.', '/guides/sneaker-fit-and-care'],
       ['Questions about delivery or returns?', 'Our FAQ answers the most common ones.', '/faq'],
       ['Evening reminder', 'Check delivery times and shipping charges before you order.', '/pages/shipping-policy'],
@@ -71,7 +71,7 @@
     if (rec[sl]) return;
     rec[sl] = true; lsSet(CFG.remindKey, JSON.stringify(rec));
     var pool = MSG[sl], m = pool[doy() % pool.length];
-    var o = { body: m[1], icon: '/favicon-96x96.png', badge: '/favicon-96x96.png', tag: 'luumiya-' + sl, data: { url: m[2] } };
+    var o = { body: m[1], icon: '/favicon-96x96.png', badge: '/favicon-96x96.png', tag: 'fastway-' + sl, data: { url: m[2] } };
     navigator.serviceWorker.register('/sw.js').then(function () { return navigator.serviceWorker.ready; })
       .then(function (r) { return r.showNotification(m[0], o); })
       .catch(function () { try { new Notification(m[0], o); } catch (e) {} });
@@ -147,7 +147,7 @@
   function save(ads, remind) {
     function fin(ok) {
       state = { ads: !!ads, remind: !!ok }; write(state); applyAds(state.ads); rmBanner(); closeModal();
-      try { window.dispatchEvent(new CustomEvent('luumiya:consent', { detail: state })); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('fastway:consent', { detail: state })); } catch (e) {}
       if (state.remind) watch(); else if (remind) toast('Notifications are blocked in your browser, so reminders are off. Allow them in your browser’s site settings to enable reminders.');
     }
     if (remind && supported()) {
@@ -156,12 +156,12 @@
       try { var p = Notification.requestPermission(function (r) { fin(r === 'granted'); }); if (p && p.then) p.then(function (r) { fin(r === 'granted'); }, function () { fin(false); }); } catch (e) { fin(false); }
     } else fin(false);
   }
-  window.LuumiyaConsent = { get: function () { return state; }, open: openModal };
+  window.FastwayConsent = { get: function () { return state; }, open: openModal };
   function init() {
     document.head.appendChild(el('style', {}, css));
     document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-consent-reset],[data-cookie-settings]'); if (t) { e.preventDefault(); e.stopImmediatePropagation(); openModal(); } }, true);
     state = read();
-    if (state) { if (state.legacy) write(state); applyAds(!!state.ads); if (state.remind) watch(); try { window.dispatchEvent(new CustomEvent('luumiya:consent', { detail: state })); } catch (e) {} }
+    if (state) { if (state.legacy) write(state); applyAds(!!state.ads); if (state.remind) watch(); try { window.dispatchEvent(new CustomEvent('fastway:consent', { detail: state })); } catch (e) {} }
     else showBanner();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

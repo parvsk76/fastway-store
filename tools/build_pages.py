@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates all static, crawlable HTML pages, sitemap.xml and robots.txt for shop.luumiya.com.
+"""Generates all static, crawlable HTML pages, sitemap.xml and robots.txt for fastway.live.
 Run from the project root:  python3 tools/build_pages.py
 Reads js/config.js and js/seed-products.js so updates in js/ automatically sync into
 static HTML shells, featured product fallbacks, ecosystem cards, JSON-LD metadata, sitemap.xml and robots.txt."""
@@ -29,12 +29,12 @@ def read_cfg(key, default):
     return val if val else default
 
 
-SITE = read_cfg("SITE_URL", "https://shop.luumiya.com").rstrip("/")
+SITE = read_cfg("SITE_URL", "https://fastway.live").rstrip("/")
 SELLER_NAME = read_cfg("SELLER_NAME", "Vaani Trading")
 SELLER_CITY = read_cfg("SELLER_CITY", "Hansi")
 SELLER_STATE = read_cfg("SELLER_STATE", "Haryana")
 SELLER_ADDRESS = read_cfg("SELLER_ADDRESS", f"{SELLER_CITY}, {SELLER_STATE}, India")
-SUPPORT_EMAIL = read_cfg("SUPPORT_EMAIL", "vaniparveenhindi@gmail.com")
+SUPPORT_EMAIL = read_cfg("SUPPORT_EMAIL", "mytechthala@gmail.com")
 GRIEVANCE_OFFICER = read_cfg("GRIEVANCE_OFFICER", "Parveen Kumar")
 adsense_id = read_cfg("ADSENSE_CLIENT", "")
 ADSENSE_META = f'<meta name="google-adsense-account" content="{adsense_id}">' if adsense_id else ""
@@ -42,28 +42,7 @@ ADSENSE_META = f'<meta name="google-adsense-account" content="{adsense_id}">' if
 # ---------------------------------------------------------------- Ecosystem Cards (Auto-adjusts for 2, 3, or 4+ cards)
 # Kal ko koi naya card add karna ho to bas is list me ek dict add karein —
 # footer links aur sabhi allowed pages ke cards apne aap adjust ho jayenge.
-ECOSYSTEM_CARDS = [
-    {
-        "title": "Luumiya Finance",
-        "badge": "Finance Hub",
-        "url": "https://finance.luumiya.com/",
-        "domain": "finance.luumiya.com",
-        "cta": "Open Finance",
-        "img": "/eco-finance.jpg",
-        "alt": "Luumiya Finance stock research and planning tools preview",
-        "desc": "Research NSE and BSE stocks, run SIP, EMI, tax and PPF calculators, and read educational guides for everyday planning.",
-    },
-    {
-        "title": "Luumiya Studio",
-        "badge": "Creator Tools",
-        "url": "https://studio.luumiya.com/",
-        "domain": "studio.luumiya.com",
-        "cta": "Open Studio",
-        "img": "/eco-studio.jpg",
-        "alt": "Luumiya Studio browser-local AI image and audio tools preview",
-        "desc": "Remove backgrounds, compress and resize images, and clean voice recordings right in your browser with zero uploads.",
-    },
-]
+ECOSYSTEM_CARDS = []  # no cross-site cards on this storefront
 
 
 def ecosystem_section():
@@ -85,10 +64,10 @@ def ecosystem_section():
         <span class="eco-cta">{escape(c['cta'])} &rarr;</span>
       </div>
     </a>''')
-    return f'''<section class="section eco-wrap" aria-label="More from LUUMIYA"><div class="wrap">
+    return f'''<section class="section eco-wrap" aria-label="More from Fastway"><div class="wrap">
   <div class="sec-head">
     <div>
-      <h2>More from LUUMIYA</h2>
+      <h2>More from Fastway</h2>
       <p>Explore our dedicated finance tools and browser-based creator studio.</p>
     </div>
   </div>
@@ -154,7 +133,7 @@ def render_featured_fallback():
     cards = []
     for p in featured[:4]:
         pid = escape(str(p.get("id", "")))
-        name = escape(str(p.get("name", "LUUMIYA Product")))
+        name = escape(str(p.get("name", "Fastway Product")))
         cat = escape(str(p.get("category", "")))
         imgs = p.get("images") or ([p["image"]] if p.get("image") else [])
         img = escape(str(imgs[0])) if imgs else "/images/products/LM-VC30-1.jpg"
@@ -203,58 +182,7 @@ LOGO = (
 )
 
 # Compact & auto-adjustable grid CSS for ecosystem cards + AdSense safe spacing
-ECO_CSS = '''<style>
-  .eco-wrap {
-    padding-top: 36px;
-    padding-bottom: 44px;
-  }
-  .eco-wrap .eco-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 18px;
-    align-items: stretch;
-  }
-  .eco-wrap .eco-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 14px;
-    border-radius: 14px;
-    gap: 10px;
-  }
-  .eco-wrap .eco-media {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 170px;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .eco-wrap .eco-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .eco-wrap .eco-body h3 {
-    font-size: 1.05rem;
-    margin: 6px 0 4px;
-    line-height: 1.3;
-  }
-  .eco-wrap .eco-body p {
-    font-size: 0.87rem;
-    line-height: 1.45;
-    margin: 0;
-  }
-  .eco-wrap .eco-foot {
-    padding-top: 8px;
-    font-size: 0.82rem;
-  }
-  /* AdSense safe buffer zone so ecosystem cards never touch ad containers */
-  .eco-wrap + .ad,
-  .ad + .eco-wrap {
-    margin-top: 28px;
-  }
-</style>'''
+ECO_CSS = ""
 
 
 def clean_url(path):
@@ -266,7 +194,7 @@ def clean_url(path):
 def org_schema(with_contact=False):
     data = {
         "@type": "Organization",
-        "name": "LUUMIYA",
+        "name": "Fastway",
         "legalName": SELLER_NAME,
         "url": f"{SITE}/",
         "logo": {"@type": "ImageObject", "url": f"{SITE}/favicon-96x96.png", "width": 96, "height": 96},
@@ -343,7 +271,7 @@ def catalog_itemlist_schema():
         + json.dumps({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            "name": "LUUMIYA Product Catalogue",
+            "name": "Fastway Product Catalogue",
             "numberOfItems": len(items),
             "itemListElement": items,
         })
@@ -360,7 +288,7 @@ def header(nav):
 <div class="announce"><p>Free shipping on orders above ₹999. 7-day easy returns on garments and footwear.</p></div>
 <header class="site-header"><div class="wrap bar">
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button>
-  <a class="brand" href="/" aria-label="LUUMIYA home">{LOGO}<b>LUUMIYA</b></a>
+  <a class="brand" href="/" aria-label="Fastway home">{LOGO}<b>Fastway</b></a>
   <nav class="primary" id="primaryNav" aria-label="Main">
     {link("Shop", "/shop", "shop")}{link("Skincare", "/shop?cat=Cosmetics", "cosmetics")}{link("Garments", "/shop?cat=Garments", "garments")}{link("Footwear", "/shop?cat=Footwear", "footwear")}{link("Guides", "/guides", "guides")}{link("About", "/about", "about")}
     <form class="search m-search" action="/shop" role="search"><input name="q" type="search" placeholder="Search products" aria-label="Search products"></form>
@@ -379,8 +307,8 @@ def footer():
     )
     return f'''<footer class="site-footer"><div class="wrap">
   <div class="fgrid">
-    <div><a class="brand" href="/">{LOGO}<b>LUUMIYA</b></a>
-      <p class="small" style="margin-top:14px">Skincare, garments and footwear for everyday life. LUUMIYA is a brand of {SELLER_NAME}.</p>
+    <div><a class="brand" href="/">{LOGO}<b>Fastway</b></a>
+      <p class="small" style="margin-top:14px">Skincare, garments and footwear for everyday life. Fastway is an online store run by {SELLER_NAME}. Our products are sold under the LUUMIYA label.</p>
       <ul class="small">
         <li data-cfg-row>Address: <span data-cfg="SELLER_ADDRESS">{SELLER_ADDRESS}</span></li>
         <li data-cfg-row>GSTIN: <span data-cfg="SELLER_GSTIN"></span></li>
@@ -392,9 +320,9 @@ def footer():
     <div><h4>Help</h4><ul>
       <li><a href="/account">My account and orders</a></li><li><a href="/track">Track your order</a></li><li><a href="/pages/shipping-policy">Shipping policy</a></li><li><a href="/pages/refund-policy">Refunds and returns</a></li><li><a href="/size-guide">Size guide</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pages/contact">Contact us</a></li></ul></div>
     <div><h4>Company</h4><ul>
-      <li><a href="/about">About LUUMIYA</a></li><li><a href="/guides">Guides</a></li>{eco_links}<li><a href="/pages/terms">Terms and conditions</a></li><li><a href="/pages/privacy-policy">Privacy policy</a></li><li><a href="/pages/cookie-policy">Cookie policy</a></li><li><a href="/pages/disclaimer">Disclaimer</a></li><li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
+      <li><a href="/about">About Fastway</a></li><li><a href="/guides">Guides</a></li>{eco_links}<li><a href="/pages/terms">Terms and conditions</a></li><li><a href="/pages/privacy-policy">Privacy policy</a></li><li><a href="/pages/cookie-policy">Cookie policy</a></li><li><a href="/pages/disclaimer">Disclaimer</a></li><li><a href="#" data-consent-reset>Cookie settings</a></li></ul></div>
   </div>
-  <div class="legal-line"><span>© 2026 {SELLER_NAME}. All rights reserved. LUUMIYA is a brand of {SELLER_NAME}.</span><span>Prices in INR, inclusive of GST. Pay by UPI, card, netbanking or cash on delivery.</span></div>
+  <div class="legal-line"><span>© 2026 {SELLER_NAME}. All rights reserved. Fastway is operated by {SELLER_NAME}. LUUMIYA is the product label.</span><span>Prices in INR, inclusive of GST. Pay by UPI, card, netbanking or cash on delivery.</span></div>
 </div></footer>'''
 
 
@@ -431,7 +359,7 @@ def write(
     robots_tag = robots or "index, follow, max-image-preview:large"
     tw_card = "summary_large_image" if ("/images/products/" in og_image or "/eco-" in og_image) else "summary"
     canonical_line = f'<link rel="canonical" href="{url}">' if canonical and not robots else ""
-    alt_text = f"LUUMIYA skincare, cotton garments and footwear by {SELLER_NAME}"
+    alt_text = f"Fastway skincare, cotton garments and footwear by {SELLER_NAME}"
     eco_head = f"\n{ECO_CSS}" if with_eco else ""
 
     html = f'''<!DOCTYPE html>
@@ -446,7 +374,7 @@ def write(
 {canonical_line}
 <meta property="og:locale" content="en_IN">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="LUUMIYA">
+<meta property="og:site_name" content="Fastway">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
@@ -521,13 +449,13 @@ def legal(path, title, desc, h1, body, intro="", schema_desc=""):
     url = clean_url(path)
     body, mins = enrich(body)
     extra = (
-        webpage_schema(f"{title} | LUUMIYA", url, schema_desc or desc)
+        webpage_schema(f"{title} | Fastway", url, schema_desc or desc)
         + "\n"
         + breadcrumb_schema([("Home", f"{SITE}/"), (title, url)])
     )
     write(
         path,
-        f"{title} | LUUMIYA ({SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE})",
+        f"{title} | Fastway ({SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE})",
         desc,
         head(h1, intro or f"Last updated {TODAY} · {SELLER_NAME} ({SELLER_ADDRESS}) · {mins} min read")
         + f'<section class="section white"><div class="wrap" style="max-width:920px"><article class="prose card">{body}</article></div></section>',
@@ -635,23 +563,23 @@ HOME_INLINE_CSS = '''<link rel="preload" as="image" href="/images/products/LM-KU
 
 write(
     "index.html",
-    "LUUMIYA | Skincare, Cotton Garments & Footwear in India",
-    f"Shop LUUMIYA skincare, breathable cotton garments and everyday footwear by {SELLER_NAME} ({SELLER_ADDRESS}). GST-inclusive prices, COD and order tracking across India.",
+    "Fastway | Skincare, Cotton Garments & Footwear in India",
+    f"Shop Fastway skincare, breathable cotton garments and everyday footwear by {SELLER_NAME} ({SELLER_ADDRESS}). GST-inclusive prices, COD and order tracking across India.",
     f'''<section class="hero"><div class="wrap hero-in">
   <div><h1>Soft light for everyday life.</h1>
-    <p class="lead">LUUMIYA brings together skincare, cotton clothing and comfortable footwear, with honest prices that already include GST.</p>
+    <p class="lead">Fastway brings together skincare, cotton clothing and comfortable footwear, with honest prices that already include GST.</p>
     <div class="cta"><a class="btn gold" href="/shop">Shop the collection</a><a class="btn light" href="/guides">Read our guides</a></div></div>
   <div class="arches" role="region" aria-label="Shop by category">
     <a class="arch" href="/shop?cat=Cosmetics">
-      <img src="/images/products/LM-GLOW-1.jpg" alt="LUUMIYA daily skincare collection" width="800" height="1000" loading="eager" decoding="async">
+      <img src="/images/products/LM-GLOW-1.jpg" alt="Fastway daily skincare collection" width="800" height="1000" loading="eager" decoding="async">
       <strong>Skincare</strong><span data-count="Cosmetics">{cos_n} products</span>
     </a>
     <a class="arch" href="/shop?cat=Garments">
-      <img src="/images/products/LM-KURTA-1.jpg" alt="LUUMIYA breathable cotton garments" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async">
+      <img src="/images/products/LM-KURTA-1.jpg" alt="Fastway breathable cotton garments" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async">
       <strong>Garments</strong><span data-count="Garments">{gar_n} products</span>
     </a>
     <a class="arch" href="/shop?cat=Footwear">
-      <img src="/images/products/LM-SLIDE-1.jpg" alt="LUUMIYA everyday comfortable footwear" width="800" height="1000" loading="eager" decoding="async">
+      <img src="/images/products/LM-SLIDE-1.jpg" alt="Fastway everyday comfortable footwear" width="800" height="1000" loading="eager" decoding="async">
       <strong>Footwear</strong><span data-count="Footwear">{foot_n} products</span>
     </a>
   </div></div></section>
@@ -664,13 +592,13 @@ write(
   <div><h3 class="val-h">Track every order</h3><p>Use your order ID and mobile number to follow your parcel from our shelf to your door.</p></div>
   <div><h3 class="val-h">Cash on delivery</h3><p>Prefer to pay at the door? Cash on delivery is available on eligible orders.</p></div></div></div></section>
 <section class="section white"><div class="wrap story">
-  <div class="frame"><img src="/images/products/LM-VC30-1.jpg" alt="LUUMIYA Vitamin C skincare bottle by {SELLER_NAME}" width="800" height="1000" loading="lazy" decoding="async"></div>
-  <div><h2>Why we named it LUUMIYA</h2>
-    <p>The name is built around light. We wanted a small brand that feels calm and clear: clean labels on skincare, breathable cotton on the hanger and shoes that are easy to live in.</p>
-    <p>LUUMIYA is run by {SELLER_NAME} from {SELLER_CITY}, {SELLER_STATE}. We list the material, the size and the country of origin on every product page, because you should know what you are buying before you pay.</p>
+  <div class="frame"><img src="/images/products/LM-VC30-1.jpg" alt="Fastway Vitamin C skincare bottle by {SELLER_NAME}" width="800" height="1000" loading="lazy" decoding="async"></div>
+  <div><h2>Why Fastway</h2>
+    <p>We wanted a small store that feels calm, fast and clear. Our own LUUMIYA label covers the range: clean labels on skincare, breathable cotton on the hanger and shoes that are easy to live in.</p>
+    <p>Fastway is run by {SELLER_NAME} from {SELLER_CITY}, {SELLER_STATE}. We list the material, the size and the country of origin on every product page, because you should know what you are buying before you pay.</p>
     <a class="btn ghost" href="/about">Read our story</a></div></div></section>
 <section class="section"><div class="wrap">
-  <div class="sec-head"><div><h2>From the LUUMIYA guides</h2><p>Practical advice on skin, fit and care, written for Indian weather and wardrobes.</p></div><a class="btn ghost sm" href="/guides">All guides</a></div>
+  <div class="sec-head"><div><h2>From the Fastway guides</h2><p>Practical advice on skin, fit and care, written for Indian weather and wardrobes.</p></div><a class="btn ghost sm" href="/guides">All guides</a></div>
   <div class="guide-grid">
     <a class="gcard" href="/guides/skincare-routine-indian-climate"><h3>A simple skincare routine for Indian weather</h3><p>Four steps that work in humid summers and dry winters.</p></a>
     <a class="gcard" href="/guides/choosing-kurta-fit-and-fabric"><h3>How to choose a kurta: fit, fabric and care</h3><p>Read the label, measure yourself and keep cotton soft for years.</p></a>
@@ -693,7 +621,7 @@ write(
     + json.dumps({
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "LUUMIYA",
+        "name": "Fastway",
         "url": f"{SITE}/",
         "potentialAction": {
             "@type": "SearchAction",
@@ -706,9 +634,9 @@ write(
 
 write(
     "shop.html",
-    "Shop Skincare, Cotton Garments & Footwear | LUUMIYA",
-    f"Browse LUUMIYA skincare, breathable cotton garments and everyday footwear by {SELLER_NAME} ({SELLER_CITY}, {SELLER_STATE}). Filter by category, sort by price and order with GST-inclusive pricing and COD across India.",
-    f'''<section class="page-head"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Shop</p><h1 id="shopTitle">All products</h1><p id="shopIntro">Skincare, garments and footwear from LUUMIYA, priced in rupees with GST included.</p></div></section>
+    "Shop Skincare, Cotton Garments & Footwear | Fastway",
+    f"Browse Fastway skincare, breathable cotton garments and everyday footwear by {SELLER_NAME} ({SELLER_CITY}, {SELLER_STATE}). Filter by category, sort by price and order with GST-inclusive pricing and COD across India.",
+    f'''<section class="page-head"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Shop</p><h1 id="shopTitle">All products</h1><p id="shopIntro">Skincare, garments and footwear from Fastway, priced in rupees with GST included.</p></div></section>
 <section class="section tight"><div class="wrap">
   <div class="toolbar"><div class="chips" id="chips" role="group" aria-label="Category"></div>
     <div class="chips" style="align-items:center"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="inStock" style="width:auto"> In stock only</label>
@@ -728,7 +656,7 @@ write(
     extra_head=webpage_schema(
         "Shop Skincare, Cotton Garments and Footwear",
         f"{SITE}/shop",
-        "Browse LUUMIYA skincare, cotton garments and everyday footwear priced in INR inclusive of GST.",
+        "Browse Fastway skincare, cotton garments and everyday footwear priced in INR inclusive of GST.",
         "CollectionPage",
     )
     + catalog_itemlist_schema()
@@ -738,8 +666,8 @@ write(
 
 write(
     "product.html",
-    "Product Details | LUUMIYA",
-    f"Explore LUUMIYA skincare, cotton garments and everyday footwear details, sizes, GST-inclusive prices, 7-day returns and pan-India delivery by {SELLER_NAME} ({SELLER_CITY}, {SELLER_STATE}).",
+    "Product Details | Fastway",
+    f"Explore Fastway skincare, cotton garments and everyday footwear details, sizes, GST-inclusive prices, 7-day returns and pan-India delivery by {SELLER_NAME} ({SELLER_CITY}, {SELLER_STATE}).",
     '<div class="wrap"><div class="pdp" id="pdp"><div class="loading" style="grid-column:1/-1">Loading product…</div></div>'
     '<section id="related" hidden style="padding-bottom:64px"><h2>You may also like</h2><div class="grid" id="relGrid"></div></section></div>',
     nav="shop",
@@ -752,8 +680,8 @@ write(
 
 write(
     "cart.html",
-    "Your Bag | LUUMIYA",
-    "Review the items in your LUUMIYA shopping bag.",
+    "Your Bag | Fastway",
+    "Review the items in your Fastway shopping bag.",
     '<section class="page-head"><div class="wrap"><h1>Your bag</h1></div></section><div class="wrap" id="cartBody"><div class="loading">Loading…</div></div>',
     nav="",
     store=True,
@@ -763,8 +691,8 @@ write(
 
 write(
     "checkout.html",
-    "Checkout | LUUMIYA",
-    "Secure checkout for your LUUMIYA order.",
+    "Checkout | Fastway",
+    "Secure checkout for your Fastway order.",
     '<section class="page-head"><div class="wrap"><h1>Checkout</h1></div></section><div class="wrap" id="checkoutBody"><div class="loading">Loading…</div></div>',
     nav="",
     store=True,
@@ -774,8 +702,8 @@ write(
 
 write(
     "track.html",
-    "Track Your Order | LUUMIYA",
-    f"Track your LUUMIYA parcel status, courier name and shipment updates across India using your order ID and 10-digit mobile number ({SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE}).",
+    "Track Your Order | Fastway",
+    f"Track your Fastway parcel status, courier name and shipment updates across India using your order ID and 10-digit mobile number ({SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE}).",
     '''<section class="page-head"><div class="wrap"><h1>Track your order</h1><p>Enter the order ID from your confirmation and the mobile number you used at checkout.</p></div></section>
 <div class="wrap" style="padding:32px 20px 72px;max-width:760px"><form class="panel" id="trackForm"><div class="form-grid">
 <label class="f">Order ID<input id="tid" name="id" placeholder="e.g. LM261202-4821" required></label>
@@ -785,15 +713,15 @@ write(
     store=True,
     extra_body_attr='data-page="track" data-noconsent',
     priority="0.7",
-    extra_head=webpage_schema("Track Your Order", f"{SITE}/track", "Track LUUMIYA orders using your order ID and mobile number.")
+    extra_head=webpage_schema("Track Your Order", f"{SITE}/track", "Track Fastway orders using your order ID and mobile number.")
     + "\n"
     + breadcrumb_schema([("Home", f"{SITE}/"), ("Track Order", f"{SITE}/track")]),
 )
 
 write(
     "account.html",
-    "My Account | LUUMIYA",
-    "Sign in to see your LUUMIYA orders and tracking.",
+    "My Account | Fastway",
+    "Sign in to see your Fastway orders and tracking.",
     '<section class="page-head"><div class="wrap"><h1>My account</h1><p>Your orders and delivery tracking in one place.</p></div></section><div class="wrap" style="padding:24px 20px 72px;max-width:820px" id="accountBody"><div class="loading">Loading…</div></div>',
     nav="",
     store=True,
@@ -803,8 +731,8 @@ write(
 
 write(
     "pages/contact.html",
-    f"Contact Us | LUUMIYA ({SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE})",
-    f"Contact LUUMIYA ({SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE}) for order support, returns, product questions or business enquiries. Email {SUPPORT_EMAIL} — replies within 1 to 2 business days.",
+    f"Contact Us | Fastway ({SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE})",
+    f"Contact Fastway ({SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE}) for order support, returns, product questions or business enquiries. Email {SUPPORT_EMAIL} — replies within 1 to 2 business days.",
     head("Contact us", "Questions about an order, a product or a return? Send us a message and we will reply within one to two business days.")
     + f'''<div class="wrap two" style="padding-bottom:72px"><form class="panel" id="contactForm" novalidate>
 <div class="form-grid"><label class="f">Your name<input name="name" required autocomplete="name"></label><label class="f">Email<input name="email" type="email" required autocomplete="email"></label>
@@ -827,7 +755,7 @@ write(
     + json.dumps({
         "@context": "https://schema.org",
         "@type": "ContactPage",
-        "name": "Contact LUUMIYA",
+        "name": "Contact Fastway",
         "url": f"{SITE}/pages/contact",
         "mainEntity": org_schema(with_contact=True),
     })
@@ -838,12 +766,12 @@ write(
 # ---------------------------------------------------------------- content pages
 write(
     "about.html",
-    f"About LUUMIYA | {SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE}",
-    f"LUUMIYA is a skincare, garments and footwear brand from {SELLER_NAME} in {SELLER_ADDRESS}. Learn how we choose products, price them and look after customers.",
-    head("About LUUMIYA", f"A small brand from {SELLER_CITY}, {SELLER_STATE}, built around clear labels, honest pricing and good service.")
+    f"About Fastway | {SELLER_NAME}, {SELLER_CITY}, {SELLER_STATE}",
+    f"Fastway is an online store for skincare, garments and footwear, run by {SELLER_NAME} in {SELLER_ADDRESS}. Learn how we choose products, price them and look after customers.",
+    head("About Fastway", f"A small online store from {SELLER_CITY}, {SELLER_STATE}, built around clear labels, honest pricing and good service.")
     + f'''<section class="section white"><div class="wrap" style="max-width:920px"><article class="prose card">
 <h2>Who we are</h2>
-<p>LUUMIYA is a brand of <strong>{SELLER_NAME}</strong>, a business based in {SELLER_ADDRESS}. We sell three kinds of everyday products: skincare, cotton garments and footwear. Our online store at shop.luumiya.com ships across India.</p>
+<p>Fastway is an online store operated by <strong>{SELLER_NAME}</strong>, a business based in {SELLER_ADDRESS}. Our products are sold under the LUUMIYA product label. We sell three kinds of everyday products: skincare, cotton garments and footwear. Our online store at fastway.live ships across India.</p>
 <h2>What we care about</h2>
 <h3>Clear information</h3><p>Every product page lists its material or key ingredients, size options, net quantity, country of origin and who markets it. If something is not suitable for returns, we say so before you pay.</p>
 <h3>Honest pricing</h3><p>Prices are shown in rupees and include GST. We show the MRP next to our selling price so you can see the saving. Shipping is calculated at checkout and is free on orders above ₹999.</p>
@@ -858,9 +786,9 @@ write(
     store=False,
     priority="0.8",
     extra_head=webpage_schema(
-        "About LUUMIYA",
+        "About Fastway",
         f"{SITE}/about",
-        f"About LUUMIYA, a skincare, garments and footwear brand by {SELLER_NAME} in {SELLER_ADDRESS}.",
+        f"About Fastway, a skincare, garments and footwear brand by {SELLER_NAME} in {SELLER_ADDRESS}.",
         "AboutPage",
     )
     + "\n"
@@ -878,7 +806,7 @@ faqs = [
     ),
     (
         "Is GST included in the price?",
-        "Yes. All prices on LUUMIYA include GST. Your invoice shows the taxable value and tax split. If you have a business GSTIN, enter it at checkout so that we can mention it on your tax invoice.",
+        "Yes. All prices on Fastway include GST. Your invoice shows the taxable value and tax split. If you have a business GSTIN, enter it at checkout so that we can mention it on your tax invoice.",
     ),
     (
         "How much does shipping cost and how long does it take?",
@@ -937,8 +865,8 @@ faq_jsonld = (
 
 write(
     "faq.html",
-    "Frequently Asked Questions | LUUMIYA",
-    "Answers about ordering, GST, payments, shipping time, mandatory unboxing video returns, refunds, sizing and tracking at LUUMIYA.",
+    "Frequently Asked Questions | Fastway",
+    "Answers about ordering, GST, payments, shipping time, mandatory unboxing video returns, refunds, sizing and tracking at Fastway.",
     head("Frequently asked questions", "Quick answers about orders, delivery, returns and products.")
     + '<section class="section white"><div class="wrap" style="max-width:920px"><article class="prose card faq">'
     + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)
@@ -952,8 +880,8 @@ write(
 
 write(
     "size-guide.html",
-    "Size Guide for Cotton Garments & Footwear | LUUMIYA",
-    "Find your exact fit with LUUMIYA's size guide for tees, cotton kurtas and UK/India footwear sizes. Includes step-by-step measurement tips and 7-day size exchange details.",
+    "Size Guide for Cotton Garments & Footwear | Fastway",
+    "Find your exact fit with Fastway's size guide for tees, cotton kurtas and UK/India footwear sizes. Includes step-by-step measurement tips and 7-day size exchange details.",
     head("Size guide", "Use these charts as a starting point. For the most accurate fit, compare with a garment or shoe that you already own and like.")
     + f'''<section class="section white"><div class="wrap" style="max-width:920px"><article class="prose card">
 <h2>How to measure</h2>
@@ -975,7 +903,7 @@ write(
     extra_head=webpage_schema(
         "Size Guide for Cotton Garments and Footwear",
         f"{SITE}/size-guide",
-        "Measurement instructions and size charts for LUUMIYA cotton garments and UK/India footwear.",
+        "Measurement instructions and size charts for Fastway cotton garments and UK/India footwear.",
     )
     + "\n"
     + breadcrumb_schema([("Home", f"{SITE}/"), ("Size Guide", f"{SITE}/size-guide")]),
@@ -1626,7 +1554,7 @@ for slug, title, desc, blurb, img, body in guides:
             "image": g_img,
             "datePublished": ISO,
             "dateModified": ISO,
-            "author": {"@type": "Organization", "name": "LUUMIYA", "url": f"{SITE}/"},
+            "author": {"@type": "Organization", "name": "Fastway", "url": f"{SITE}/"},
             "publisher": org_schema(),
             "mainEntityOfPage": {"@type": "WebPage", "@id": g_url},
         })
@@ -1635,9 +1563,9 @@ for slug, title, desc, blurb, img, body in guides:
     )
     write(
         f"guides/{slug}.html",
-        f"{title} | LUUMIYA Guides",
+        f"{title} | Fastway Guides",
         desc,
-        head(title, f"Published {TODAY} by the LUUMIYA team · {g_mins} min read", '<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a></p>')
+        head(title, f"Published {TODAY} by the Fastway team · {g_mins} min read", '<p class="crumbs"><a href="/">Home</a> / <a href="/guides">Guides</a></p>')
         + f'<section class="section white"><div class="wrap" style="max-width:920px"><article class="prose card">{body}</article></div></section>{ecosystem_section()}{AD}',
         nav="guides",
         with_eco=True,
@@ -1650,18 +1578,18 @@ for slug, title, desc, blurb, img, body in guides:
 
 write(
     "guides.html",
-    "Skincare, Garment & Footwear Guides | LUUMIYA",
-    "Practical buying, fit and care guides from LUUMIYA for Indian skincare routines, breathable cotton kurtas and everyday footwear.",
-    head("LUUMIYA guides", "Practical advice on skincare routines, garment fit and footwear care for Indian weather.")
+    "Skincare, Garment & Footwear Guides | Fastway",
+    "Practical buying, fit and care guides from Fastway for Indian skincare routines, breathable cotton kurtas and everyday footwear.",
+    head("Fastway guides", "Practical advice on skincare routines, garment fit and footwear care for Indian weather.")
     + f'<section class="section"><div class="wrap"><div class="guide-grid">{guide_cards}</div></div></section>{ecosystem_section()}{AD}',
     nav="guides",
     with_eco=True,
     priority="0.8",
     changefreq="weekly",
     extra_head=webpage_schema(
-        "LUUMIYA Guides",
+        "Fastway Guides",
         f"{SITE}/guides",
-        "Practical skincare, kurta fit and sneaker care guides from LUUMIYA.",
+        "Practical skincare, kurta fit and sneaker care guides from Fastway.",
         "CollectionPage",
     )
     + "\n"
@@ -1672,10 +1600,10 @@ write(
 legal(
     "pages/shipping-policy.html",
     "Shipping Policy",
-    f"LUUMIYA shipping policy by {SELLER_NAME} ({SELLER_ADDRESS}): 1-3 day dispatch, pan-India delivery estimates, free shipping above ₹999, COD rules, order tracking and undelivered parcels.",
+    f"Fastway shipping policy by {SELLER_NAME} ({SELLER_ADDRESS}): 1-3 day dispatch, pan-India delivery estimates, free shipping above ₹999, COD rules, order tracking and undelivered parcels.",
     "Shipping policy",
     f'''
-<p>This policy explains how <strong>LUUMIYA ({SELLER_NAME}, {SELLER_ADDRESS})</strong> packs, ships and delivers your order, what it costs, how you can track it and what happens if a delivery does not go as planned. It applies to every order placed on shop.luumiya.com, whether you pay online or choose cash on delivery.</p>
+<p>This policy explains how <strong>Fastway ({SELLER_NAME}, {SELLER_ADDRESS})</strong> packs, ships and delivers your order, what it costs, how you can track it and what happens if a delivery does not go as planned. It applies to every order placed on fastway.live, whether you pay online or choose cash on delivery.</p>
 <div class="keybox"><h3>Shipping at a glance</h3><ul>
 <li><strong>Dispatch:</strong> within 1 to 3 business days of order confirmation.</li>
 <li><strong>Delivery:</strong> usually 3 to 8 business days after dispatch, depending on your location.</li>
@@ -1742,10 +1670,10 @@ legal(
 legal(
     "pages/refund-policy.html",
     "Refund and Return Policy",
-    f"LUUMIYA return, exchange, refund and cancellation policy by {SELLER_NAME} ({SELLER_CITY}, {SELLER_STATE}): mandatory unboxing video proof via email, review and approval process, shipping charge deduction and 7-day garment/footwear rules.",
+    f"Fastway return, exchange, refund and cancellation policy by {SELLER_NAME} ({SELLER_CITY}, {SELLER_STATE}): mandatory unboxing video proof via email, review and approval process, shipping charge deduction and 7-day garment/footwear rules.",
     "Refund, return and cancellation policy",
     f'''
-<p>We want you to be happy with every purchase from <strong>LUUMIYA ({SELLER_NAME}, {SELLER_ADDRESS})</strong>. This policy explains the mandatory requirements, verification process, shipping deductions and timelines for returns, exchanges, cancellations and refunds, so you know exactly what to expect before and after you order.</p>
+<p>We want you to be happy with every purchase from <strong>Fastway ({SELLER_NAME}, {SELLER_ADDRESS})</strong>. This policy explains the mandatory requirements, verification process, shipping deductions and timelines for returns, exchanges, cancellations and refunds, so you know exactly what to expect before and after you order.</p>
 <div class="callout"><strong>Mandatory Unboxing Video Proof:</strong> Any return, replacement or refund request will be accepted and processed <strong>only after</strong> we receive proper, uncut unboxing video proof by email at <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>, followed by review and formal approval from our quality team. Approved refunds are processed after deducting applicable shipping charges.</div>
 <div class="keybox"><h3>Policy at a glance</h3><ul>
 <li><strong>Report within:</strong> 48 hours of delivery for damaged, defective, missing or wrong items.</li>
@@ -1822,10 +1750,10 @@ legal(
 legal(
     "pages/terms.html",
     "Terms and Conditions",
-    f"Terms and conditions for shopping at LUUMIYA ({SELLER_ADDRESS}): orders, GST-inclusive pricing, Razorpay & COD payment, delivery, mandatory unboxing video returns and Indian law.",
+    f"Terms and conditions for shopping at Fastway ({SELLER_ADDRESS}): orders, GST-inclusive pricing, Razorpay & COD payment, delivery, mandatory unboxing video returns and Indian law.",
     "Terms and conditions",
     f'''
-<p>These terms govern your use of shop.luumiya.com and your purchases from <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}), trading as <strong>LUUMIYA</strong> ("we", "us"). By browsing the website, creating an account or placing an order you agree to them, together with our <a href="/pages/privacy-policy">Privacy Policy</a>, <a href="/pages/shipping-policy">Shipping Policy</a> and <a href="/pages/refund-policy">Refund and Returns Policy</a>.</p>
+<p>These terms govern your use of fastway.live and your purchases from <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}), trading as <strong>Fastway</strong> ("we", "us"). By browsing the website, creating an account or placing an order you agree to them, together with our <a href="/pages/privacy-policy">Privacy Policy</a>, <a href="/pages/shipping-policy">Shipping Policy</a> and <a href="/pages/refund-policy">Refund and Returns Policy</a>.</p>
 <div class="keybox"><h3>Summary of key terms</h3><table><thead><tr><th>Topic</th><th>In brief</th></tr></thead><tbody>
 <tr><td>Eligibility</td><td>Adults aged 18 or over, signed in with an account</td></tr>
 <tr><td>Prices</td><td>In rupees, inclusive of GST</td></tr>
@@ -1872,7 +1800,7 @@ legal(
 <p>We may suspend accounts or cancel orders that show misuse, repeated false claims or fraud.</p>
 
 <h2>9. Intellectual property</h2>
-<p>The LUUMIYA name, logo, product photographs, text and design belong to {SELLER_NAME} or its licensors. You may not copy or reuse them for commercial purposes without written permission. Product names of third-party brands, if any, belong to their owners.</p>
+<p>The Fastway name, logo, product photographs, text and design belong to {SELLER_NAME} or its licensors. You may not copy or reuse them for commercial purposes without written permission. Product names of third-party brands, if any, belong to their owners.</p>
 
 <h2>10. Reviews and communications</h2>
 <p>If you send us feedback or a review, you allow us to use it to improve our services. We may contact you by phone, email or message about your order, delivery or support request. Marketing messages, if any, can be stopped at any time.</p>
@@ -1893,10 +1821,10 @@ legal(
 legal(
     "pages/privacy-policy.html",
     "Privacy Policy",
-    f"How LUUMIYA ({SELLER_ADDRESS}) collects, uses, stores and protects your personal data under the IT Act 2000 and DPDP Act 2023, including cookies, Razorpay and Google AdSense.",
+    f"How Fastway ({SELLER_ADDRESS}) collects, uses, stores and protects your personal data under the IT Act 2000 and DPDP Act 2023, including cookies, Razorpay and Google AdSense.",
     "Privacy policy",
     f'''
-<p>This policy explains how <strong>{SELLER_NAME}</strong> ("we", "us"), based in {SELLER_ADDRESS}, which operates the <strong>LUUMIYA</strong> store at shop.luumiya.com, handles your personal data. We follow the Information Technology Act, 2000, the rules made under it and the Digital Personal Data Protection Act, 2023. We collect only what we need to run the store and we do not sell your personal data.</p>
+<p>This policy explains how <strong>{SELLER_NAME}</strong> ("we", "us"), based in {SELLER_ADDRESS}, which operates the <strong>Fastway</strong> store at fastway.live, handles your personal data. We follow the Information Technology Act, 2000, the rules made under it and the Digital Personal Data Protection Act, 2023. We collect only what we need to run the store and we do not sell your personal data.</p>
 <div class="keybox"><h3>Privacy at a glance</h3><ul>
 <li>We collect order, account and support details to fulfil your purchase.</li>
 <li>Payment details are handled by Razorpay and never stored by us.</li>
@@ -1968,20 +1896,21 @@ legal(
 legal(
     "pages/cookie-policy.html",
     "Cookie Policy",
-    f"LUUMIYA cookie policy by {SELLER_NAME} ({SELLER_CITY}, {SELLER_STATE}): what essential browser storage and cookies we use for cart, Firebase login, Razorpay checkout and Google AdSense, and how to manage your preferences.",
+    f"Fastway cookie policy by {SELLER_NAME} ({SELLER_CITY}, {SELLER_STATE}): what essential browser storage and cookies we use for cart, Firebase login, Razorpay checkout and Google AdSense, and how to manage your preferences.",
     "Cookie policy",
     f'''
-<p>This page explains the cookies and browser storage used on shop.luumiya.com, operated by <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}). Cookies are small text files stored by your browser, while local storage keeps small pieces of data on your device. We use both to keep the store working and, if you allow it, to show advertising. You can change your choice at any time with the <strong>Cookie settings</strong> link in the footer.</p>
+<p>This page explains the cookies and browser storage used on fastway.live, operated by <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}). Cookies are small text files stored by your browser, while local storage keeps small pieces of data on your device. We use both to keep the store working and, if you allow it, to show advertising. You can change your choice at any time with the <strong>Cookie settings</strong> link in the footer.</p>
 <div class="keybox"><h3>Cookies at a glance</h3><ul>
 <li>Essential storage keeps your bag, sign-in and checkout working.</li>
 <li>Advertising cookies are used only on content pages and follow your choice.</li>
 <li>You can change or withdraw your choice at any time.</li></ul></div>
 
 <h2>What we use</h2>
-<table><caption>Cookies and storage items on shop.luumiya.com</caption>
+<table><caption>Cookies and storage items on fastway.live</caption>
 <thead><tr><th>Name</th><th>Type</th><th>Purpose</th><th>Duration</th></tr></thead><tbody>
-<tr><td>luumiya_cart_v2</td><td>Essential (local storage)</td><td>Remembers items in your bag</td><td>Until you clear it</td></tr>
-<tr><td>luumiya_consent</td><td>Essential (local storage)</td><td>Remembers your cookie choice</td><td>Until you clear it</td></tr>
+<tr><td>fastway_cart_v2</td><td>Essential (local storage)</td><td>Remembers items in your bag</td><td>Until you clear it</td></tr>
+<tr><td>fastway_consent_v2</td><td>Essential (first-party cookie and local storage)</td><td>Remembers your cookie and notification choice on fastway.live</td><td>12 months</td></tr>
+<tr><td>fastway_remind_v1</td><td>Functional (local storage, only if you opt in to reminders)</td><td>Remembers which morning or evening reminders were already shown, so they are not repeated</td><td>Until you clear it</td></tr>
 <tr><td>Firebase Authentication</td><td>Essential</td><td>Keeps you signed in after Email or Google sign-in so you can place and view orders</td><td>Until you sign out</td></tr>
 <tr><td>Google AdSense cookies</td><td>Advertising</td><td>Serve and measure ads on content pages</td><td>Set by Google, varies</td></tr>
 <tr><td>Razorpay</td><td>Essential (when paying online)</td><td>Fraud prevention and payment processing</td><td>Set by Razorpay, varies</td></tr></tbody></table>
@@ -2018,7 +1947,7 @@ legal(
 <p>You can block or delete cookies in your browser settings. If you clear local storage, your bag will be emptied and you may need to sign in again. Blocking essential storage may stop the bag and checkout from working.</p>
 
 <h2>Questions people often ask</h2>
-<table><caption>Common questions about cookies on shop.luumiya.com</caption>
+<table><caption>Common questions about cookies on fastway.live</caption>
 <thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
 <tr><td>Will my bag be lost if I decline advertising cookies?</td><td>No. The bag uses essential storage, which works whatever you choose for advertising.</td></tr>
 <tr><td>Do you see my card or UPI details?</td><td>No. Payment details are entered on Razorpay's secure page and are never stored by us.</td></tr>
@@ -2039,10 +1968,10 @@ legal(
 legal(
     "pages/disclaimer.html",
     "Disclaimer",
-    f"LUUMIYA disclaimer by {SELLER_NAME} ({SELLER_ADDRESS}): product information, colour and size variation, cosmetic skincare usage, advertising disclosure, external links and limitation of liability.",
+    f"Fastway disclaimer by {SELLER_NAME} ({SELLER_ADDRESS}): product information, colour and size variation, cosmetic skincare usage, advertising disclosure, external links and limitation of liability.",
     "Disclaimer",
     f'''
-<p>The content on shop.luumiya.com, operated by <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}), including product pages and <a href="/guides">guides</a>, is provided for general information only. We work to keep it accurate and up to date, but we make no warranty that it is complete or error-free. Please read this disclaimer together with our <a href="/pages/terms">Terms and Conditions</a>.</p>
+<p>The content on fastway.live, operated by <strong>{SELLER_NAME}</strong> ({SELLER_ADDRESS}), including product pages and <a href="/guides">guides</a>, is provided for general information only. We work to keep it accurate and up to date, but we make no warranty that it is complete or error-free. Please read this disclaimer together with our <a href="/pages/terms">Terms and Conditions</a>.</p>
 <div class="keybox"><h3>Disclaimer at a glance</h3><table><thead><tr><th>Topic</th><th>In brief</th></tr></thead><tbody>
 <tr><td>Product images</td><td>For reference. Colour and texture may vary slightly.</td></tr>
 <tr><td>Skincare</td><td>Cosmetic use only. Not a medicine. Do a patch test.</td></tr>
@@ -2081,7 +2010,7 @@ legal(
 <p>Guides and articles on this site are educational. They are not medical, dermatological or other professional advice. Speak to a qualified professional about your specific situation.</p>
 
 <h2>Website availability and technical errors</h2>
-<p>We aim to keep shop.luumiya.com available at all times, but we cannot promise uninterrupted access. The site may be unavailable during maintenance, upgrades or because of problems with our hosting, payment or courier providers. If an error affects your order, such as a payment that was debited without an order confirmation, contact us with your reference and we will investigate and correct it.</p>
+<p>We aim to keep fastway.live available at all times, but we cannot promise uninterrupted access. The site may be unavailable during maintenance, upgrades or because of problems with our hosting, payment or courier providers. If an error affects your order, such as a payment that was debited without an order confirmation, contact us with your reference and we will investigate and correct it.</p>
 <h2>Accuracy of guides and size charts</h2>
 <p>Our guides, ingredient notes, size charts and care tips are prepared in good faith from general knowledge and product specifications. They are updated from time to time, and a chart can never replace a measurement of your own body or foot. When in doubt, measure yourself, compare with the product page and contact us before you order.</p>
 
@@ -2103,8 +2032,8 @@ legal(
 
 write(
     "404.html",
-    "Page Not Found | LUUMIYA",
-    "The page you requested could not be found on LUUMIYA.",
+    "Page Not Found | Fastway",
+    "The page you requested could not be found on Fastway.",
     '<section class="page-head"><div class="wrap"><h1>Page not found</h1><p>That page does not exist or may have moved.</p><p style="margin-top:18px"><a class="btn gold" href="/">Back to home</a> <a class="btn ghost" href="/shop">Browse shop</a></p></div></section>',
     robots="noindex,follow",
     canonical=False,
@@ -2121,6 +2050,6 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as out:
     )
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as out:
     out.write(
-        f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /cart\nDisallow: /checkout\nDisallow: /account\n\nSitemap: {SITE}/sitemap.xml\n"
+        f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n"
     )
 print(f"Generated {len(pages_written)} indexable pages ({len(ACTIVE_PRODUCTS)} products synced) + sitemap.xml + robots.txt")

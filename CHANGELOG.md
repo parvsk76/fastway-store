@@ -1,9 +1,12 @@
-# Move to shop.luumiya.com (15 Dec 2026)
-- SITE_URL, all canonicals, OpenGraph/schema, sitemap.xml, robots.txt and llms.txt now use https://shop.luumiya.com.
-- Razorpay worker: https://shop.luumiya.com added as first allowed origin (old origins kept for other sites).
-- AdSense hooks kept but disabled (ADSENSE_CLIENT empty).
-- 6 new guides (800+ words each): Vitamin C serum, aloe vera gel, cotton T-shirts, slides and sandals, monsoon care, reading skincare labels.
-- redirects/: 301 rules for the old luumiya.com host.
+# Move to fastway.live (20 Dec 2026)
+- SITE_URL, canonicals, OpenGraph/schema, sitemap.xml, robots.txt and llms.txt now use https://fastway.live (apex, no www).
+- Support and grievance email changed to mytechthala@gmail.com. Admin emails unchanged.
+- Razorpay worker: https://fastway.live and https://www.fastway.live added to allowed origins.
+- robots.txt: removed Disallow for /cart, /checkout and /account. These pages carry `noindex`, and Google can only see that tag if it may crawl them (fixes "Indexed, though blocked by robots.txt"). /admin/ stays blocked.
+- Storefront brand is now Fastway (header, titles, footer, schema, policies, emails, Razorpay popup). LUUMIYA stays only as the product label (footer note, About page, Product schema brand).
+- Removed the Luumiya Finance / Luumiya Studio cards and footer links from every page (and their images and CSS).
+- Browser storage keys, cookie name and JS globals renamed from luumiya_* to fastway_* (fastway_cart_v2, fastway_consent_v2, fastway_remind_v1, FastwayConsent). Cookie policy table updated to match. Worker CORS list now only fastway.live, www.fastway.live and the GitHub Pages preview.
+- redirects/ now holds the www to apex rule and optional 301s from the old shop.luumiya.com host.
 
 # Optimisation & SEO fixes (9 Dec 2026)
 

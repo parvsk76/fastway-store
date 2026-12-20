@@ -1,6 +1,6 @@
-# LUUMIYA Store (Vaani Trading) — Final Publish-Ready Project
+# Fastway Store (Vaani Trading) — Final Publish-Ready Project
 
-Static e-commerce site for `shop.luumiya.com` (GitHub Pages / Cloudflare). Main domain `luumiya.com` ab alag tool/content site hai + Seller Admin Panel at `/admin/`.
+Static e-commerce site for `fastway.live` (GitHub Pages / Cloudflare). + Seller Admin Panel at `/admin/`.
 Customer **Google sign-in** ke bina order place nahi hota. Orders, products, messages **Firebase Firestore** me save hote hain.
 
 > Abhi ye project **Demo Mode** me chalta hai (data sirf browser me, sign-in simulated). Real store ke liye neeche **Step 2 (Firebase)** zaroor karein.
@@ -20,8 +20,8 @@ Customer **Google sign-in** ke bina order place nahi hota. Orders, products, mes
 ---------------------------------------------------------------------
 ## Step 1 — GitHub Pages
 1. Is ZIP ke **andar ki saari files/folders** `luumiya-store` repo ke root me upload karein (`.nojekyll` aur `CNAME` bhi).
-2. Repo → **Settings → Pages** → Branch `main`, folder `/ (root)`. Custom domain `shop.luumiya.com` (DNS: CNAME `shop` → hosting target), **Enforce HTTPS** on.
-3. Store: `https://luumiya.com/` · Admin: `https://luumiya.com/admin/`
+2. Repo → **Settings → Pages** → Branch `main`, folder `/ (root)`. Custom domain `fastway.live` (DNS: CNAME `shop` → hosting target), **Enforce HTTPS** on.
+3. Store: `https://fastway.live/` · Admin: `https://fastway.live/admin/`
 
 ## Step 2 — Firebase (Google login + shared database)
 1. https://console.firebase.google.com → **Add project** (naam: `luumiya-store`).
@@ -31,7 +31,7 @@ Customer **Google sign-in** ke bina order place nahi hota. Orders, products, mes
    - **Email/Password** → Enable. (Admin ke liye)
    - ⚠ Settings → User actions me "Enable create (sign-up)" **band mat karna**, warna naye customers Google se sign-in nahi kar payenge.
 4. **Authentication → Users → Add user**: admin email + strong password (same email jo `ADMIN_EMAIL` me hai).
-5. **Authentication → Settings → Authorized domains → Add domain**: `shop.luumiya.com` (aur purane `luumiya.com` ko sirf tab rakhein jab wahan bhi login chahiye).
+5. **Authentication → Settings → Authorized domains → Add domain**: `fastway.live` (aur `www.fastway.live`).
 6. **Project settings (gear) → General → Your apps → Web `</>`** → app register karein → `firebaseConfig` copy karein.
 7. `js/config.js` me paste karein:
    ```js
@@ -60,14 +60,14 @@ Sizes ka chart `size-guide.html` me generic hai — apne actual measurements ke 
 Bina iske checkout me sirf **Cash on Delivery** dikhega (fake payment kabhi nahi).
 1. Razorpay account → API keys (Test pehle).
 2. Cloudflare → Workers → naya Worker → `worker/razorpay-worker.js` paste → Deploy.
-3. Worker → Settings → Variables: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (Encrypt), `ALLOWED_ORIGIN` = `https://luumiya.com`.
+3. Worker → Settings → Variables: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (Encrypt), `ALLOWED_ORIGIN` = `https://fastway.live,https://www.fastway.live`.
 4. `js/config.js`: `RAZORPAY_KEY_ID: 'rzp_test_...'`, `WORKER_URL: 'https://<worker>.workers.dev'`.
 5. Live jaane se pehle Test payment karke dekhein; phir live keys lagayein.
 Note: prepaid order me admin ko Razorpay dashboard me payment amount order total se ek baar match kar lena chahiye.
 
 ## Step 6 — Google AdSense
 1. Pehle: asli products + photos, phone/pata, sab policy pages live, kuch din ka traffic.
-2. AdSense (agar kabhi chalu karein) me `shop.luumiya.com` add karein; abhi `ADSENSE_CLIENT` khali hai, isliye ads load nahi hote. Verification ke liye **Meta tag** option chunein; `js/config.js` me `ADSENSE_CLIENT: 'ca-pub-XXXX'` daalne par site khud ye meta tag laga deti hai. (Static pages me bhi chahiye to `python3 tools/build_pages.py` chalayein.)
+2. AdSense (agar kabhi chalu karein) me `fastway.live` add karein; abhi `ADSENSE_CLIENT` khali hai, isliye ads load nahi hote. Verification ke liye **Meta tag** option chunein; `js/config.js` me `ADSENSE_CLIENT: 'ca-pub-XXXX'` daalne par site khud ye meta tag laga deti hai. (Static pages me bhi chahiye to `python3 tools/build_pages.py` chalayein.)
 3. Approval ke baad `ads.txt` me line uncomment karein: `google.com, pub-XXXX, DIRECT, f08c47fec0942fa0`.
 4. Ad unit banakar uska slot ID `ADSENSE_SLOT` me daalein.
 Ads sirf Home, Shop, About, FAQ, Size guide aur Guides par aate hain; cart/checkout/account/track/admin par kabhi nahi. Cookie banner me "Essential only" par non-personalised ads maange jate hain.
@@ -98,5 +98,5 @@ Ads sirf Home, Shop, About, FAQ, Size guide aur Guides par aate hain; cart/check
 - **Review before launch:** legal text (governing law, grievance officer), phone number and GSTIN in `js/config.js`.
 
 
-## Subdomain migration (shop.luumiya.com)
-Store ab `https://shop.luumiya.com` par chalta hai. `https://luumiya.com` alag site hai. Purane store URLs ko 301 redirect karne ke rules `redirects/luumiya.com_redirects.txt` aur `redirects/MIGRATION.md` me hain.
+## Domain: fastway.live
+Store `https://fastway.live` par chalta hai (www nahi, apex canonical). Cloudflare, Firebase, Razorpay aur Search Console ke saare steps `redirects/MIGRATION.md` me hain. Support email `mytechthala@gmail.com` (`js/config.js` me SUPPORT_EMAIL / GRIEVANCE_EMAIL).

@@ -1,4 +1,4 @@
-/* LUUMIYA — Razorpay + Blue Dart Tracking Cloudflare Worker (free plan chalega).
+/* Fastway — Razorpay + Blue Dart Tracking Cloudflare Worker (free plan chalega).
    Endpoints:  POST /create-order    { amount (paise), receipt }  ->  { id, amount, currency }
                POST /verify          { razorpay_order_id, razorpay_payment_id, razorpay_signature } -> { ok }
                POST /bluedart-track  { awbs: ["1332213543232", ...] } -> { results: { [awb]: { status, scanNote } } }
@@ -9,11 +9,8 @@
    Optional variable: ALLOWED_ORIGIN (comma-separated allowed origins)  */
 
 const DEFAULT_ORIGINS = [
-  'https://shop.luumiya.com',
-  'https://luumiya.com',
-  'https://www.luumiya.com',
-  'https://studio.luumiya.com',
-  'https://finance.luumiya.com',
+  'https://fastway.live',
+  'https://www.fastway.live',
   'https://parvsk76.github.io'
 ];
 
@@ -98,7 +95,7 @@ export default {
       .filter(Boolean);
     const reqOrigin = req.headers.get('Origin') || '';
     const isAllowed = !!reqOrigin && allowedOrigins.includes(reqOrigin);
-    const corsOrigin = isAllowed ? reqOrigin : (allowedOrigins[0] || 'https://shop.luumiya.com');
+    const corsOrigin = isAllowed ? reqOrigin : (allowedOrigins[0] || 'https://fastway.live');
 
     const cors = {
       'Access-Control-Allow-Origin': corsOrigin,

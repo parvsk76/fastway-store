@@ -1,4 +1,4 @@
-/* LUUMIYA service worker: used only to display optional reminder notifications. No caching, no offline behaviour. */
+/* Fastway service worker: used only to display optional reminder notifications. No caching, no offline behaviour. */
 self.addEventListener('install', function () {
   self.skipWaiting();
 });

@@ -1,27 +1,27 @@
-# LUUMIYA
+# Fastway
 > Skincare, breathable cotton garments and everyday footwear in India, operated by Vaani Trading (Hansi, Haryana). All prices include GST.
 
 ## Storefront & Shopping
-- [All Products](https://shop.luumiya.com/shop): Complete catalog with category, sort and search filters
-- [Skincare](https://shop.luumiya.com/shop?cat=Cosmetics): Daily cleansers, serums, gels and skincare combos
-- [Garments](https://shop.luumiya.com/shop?cat=Garments): Breathable cotton kurtas and everyday apparel
-- [Footwear](https://shop.luumiya.com/shop?cat=Footwear): Lightweight sneakers and comfortable slides
-- [Size Guide](https://shop.luumiya.com/size-guide): Body and footwear measurement charts
-- [Track Order](https://shop.luumiya.com/track): Track shipments using Order ID and mobile number
+- [All Products](https://fastway.live/shop): Complete catalog with category, sort and search filters
+- [Skincare](https://fastway.live/shop?cat=Cosmetics): Daily cleansers, serums, gels and skincare combos
+- [Garments](https://fastway.live/shop?cat=Garments): Breathable cotton kurtas and everyday apparel
+- [Footwear](https://fastway.live/shop?cat=Footwear): Lightweight sneakers and comfortable slides
+- [Size Guide](https://fastway.live/size-guide): Body and footwear measurement charts
+- [Track Order](https://fastway.live/track): Track shipments using Order ID and mobile number
 
 ## Buying Guides
-- [Skincare Routine for Indian Climate](https://shop.luumiya.com/guides/skincare-routine-indian-climate)
-- [Choosing a Kurta: Fit, Fabric & Care](https://shop.luumiya.com/guides/choosing-kurta-fit-and-fabric)
-- [Sneaker Fit & Care](https://shop.luumiya.com/guides/sneaker-fit-and-care)
-- [Vitamin C Serum Guide](https://shop.luumiya.com/guides/vitamin-c-serum-guide)
-- [Aloe Vera Gel Guide](https://shop.luumiya.com/guides/aloe-vera-gel-guide)
-- [Cotton T-Shirts: GSM, Fit and Care](https://shop.luumiya.com/guides/cotton-tshirt-gsm-fit-and-care)
-- [Slides and Sandals Guide](https://shop.luumiya.com/guides/choosing-slides-and-sandals)
-- [Monsoon Care Guide](https://shop.luumiya.com/guides/monsoon-care-skin-clothes-footwear)
-- [How to Read a Skincare Label](https://shop.luumiya.com/guides/how-to-read-skincare-labels-india)
+- [Skincare Routine for Indian Climate](https://fastway.live/guides/skincare-routine-indian-climate)
+- [Choosing a Kurta: Fit, Fabric & Care](https://fastway.live/guides/choosing-kurta-fit-and-fabric)
+- [Sneaker Fit & Care](https://fastway.live/guides/sneaker-fit-and-care)
+- [Vitamin C Serum Guide](https://fastway.live/guides/vitamin-c-serum-guide)
+- [Aloe Vera Gel Guide](https://fastway.live/guides/aloe-vera-gel-guide)
+- [Cotton T-Shirts: GSM, Fit and Care](https://fastway.live/guides/cotton-tshirt-gsm-fit-and-care)
+- [Slides and Sandals Guide](https://fastway.live/guides/choosing-slides-and-sandals)
+- [Monsoon Care Guide](https://fastway.live/guides/monsoon-care-skin-clothes-footwear)
+- [How to Read a Skincare Label](https://fastway.live/guides/how-to-read-skincare-labels-india)
 
 ## Policies & Support
-- [Shipping Policy](https://shop.luumiya.com/pages/shipping-policy): Free shipping above ₹999, ₹49 flat below ₹999, 1–3 day dispatch
-- [Refunds & Returns](https://shop.luumiya.com/pages/refund-policy): 7-day returns/exchanges on unused garments and footwear
-- [FAQ](https://shop.luumiya.com/faq): Common questions on accounts, GST pricing, COD and sizing
-- [Contact & Grievance Officer](https://shop.luumiya.com/pages/contact): Support contact details
+- [Shipping Policy](https://fastway.live/pages/shipping-policy): Free shipping above ₹999, ₹49 flat below ₹999, 1–3 day dispatch
+- [Refunds & Returns](https://fastway.live/pages/refund-policy): 7-day returns/exchanges on unused garments and footwear
+- [FAQ](https://fastway.live/faq): Common questions on accounts, GST pricing, COD and sizing
+- [Contact & Grievance Officer](https://fastway.live/pages/contact): Support contact details

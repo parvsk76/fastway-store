@@ -49,7 +49,7 @@ const UI = (() => {
   }
 
   function cartCount() {
-    try { return JSON.parse(localStorage.getItem('luumiya_cart_v2') || '[]').reduce((a, b) => a + b.qty, 0); } catch (_) { return 0; }
+    try { return JSON.parse(localStorage.getItem('fastway_cart_v2') || '[]').reduce((a, b) => a + b.qty, 0); } catch (_) { return 0; }
   }
   function refreshBag() { $$('#cartCount').forEach((el) => { el.textContent = cartCount(); }); }
 
@@ -80,9 +80,9 @@ const UI = (() => {
   /* ----- Consent + AdSense ----- */
   /* Consent is handled by js/consent.js (banner, Google Consent Mode, reminders). */
   const getConsent = () => {
-    const st = window.LuumiyaConsent && window.LuumiyaConsent.get();
+    const st = window.FastwayConsent && window.FastwayConsent.get();
     if (st) return st.ads ? 'all' : 'essential';
-    try { return window.LuumiyaConsent ? null : localStorage.getItem('luumiya_consent'); } catch (_) { return null; }
+    try { return window.FastwayConsent ? null : localStorage.getItem('fastway_consent'); } catch (_) { return null; }
   };
   let adsLoaded = false;
   function loadAds() {
@@ -112,7 +112,7 @@ const UI = (() => {
     if (mb && nav) mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
     const cur = document.body.dataset.nav;
     if (cur) $$('#primaryNav a[data-nav="' + cur + '"]').forEach((a) => a.setAttribute('aria-current', 'page'));
-    window.addEventListener('luumiya:consent', loadAds);
+    window.addEventListener('fastway:consent', loadAds);
     loadAds();
   }
   document.addEventListener('DOMContentLoaded', boot);

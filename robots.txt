@@ -1,8 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /cart
-Disallow: /checkout
-Disallow: /account
 
-Sitemap: https://shop.luumiya.com/sitemap.xml
+Sitemap: https://fastway.live/sitemap.xml

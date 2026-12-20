@@ -814,7 +814,7 @@
       )}" target="_blank" rel="noopener">Message on WhatsApp</a>${
       a.email
         ? ` · <a href="mailto:${esc(a.email)}?subject=${encodeURIComponent(
-            'Your LUUMIYA order ' + o.id
+            'Your Fastway order ' + o.id
           )}">Email</a>`
         : ''
     }${
@@ -870,7 +870,7 @@
   ];
 
   function barcodeSvg(text) {
-    const raw = String(text || 'LUUMIYA').replace(/[^\x20-\x7E]/g, '') || 'LUUMIYA';
+    const raw = String(text || 'Fastway').replace(/[^\x20-\x7E]/g, '') || 'Fastway';
     const codes = [104];
     let sum = 104;
     for (let i = 0; i < raw.length; i++) {
@@ -1123,7 +1123,7 @@
 
   const printLabels = (ids) => {
     const os = (Array.isArray(ids) ? ids : []).map(getOrder).filter(Boolean);
-    if (os.length) win('LUUMIYA Labels (' + os.length + ')', labelCss, os.map(labelHtml).join(''));
+    if (os.length) win('Fastway Labels (' + os.length + ')', labelCss, os.map(labelHtml).join(''));
   };
 
   const ONES = [
@@ -1207,7 +1207,7 @@
       '@page{size:A4;margin:12mm}.inv{max-width:190mm;margin:auto;padding:8mm;font-size:12px}h1{font-size:20px;margin:0}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #444;padding:5px 6px;text-align:left;vertical-align:top}th{background:#eee}.r{text-align:right}.two{display:flex;gap:16px}.two>div{flex:1;border:1px solid #444;padding:8px}.tot td{font-weight:700}small{color:#444}',
       `<div class="inv"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h1>${
         gstin ? 'TAX INVOICE' : 'INVOICE'
-      }</h1><b style="font-size:16px">${esc(c.LEGAL_NAME || 'Vaani Trading')}</b> (LUUMIYA)<br>${esc(
+      }</h1><b style="font-size:16px">${esc(c.LEGAL_NAME || 'Vaani Trading')}</b> (Fastway)<br>${esc(
         c.SELLER_ADDRESS || ''
       )}<br>${gstin ? 'GSTIN: <b>' + esc(gstin) + '</b><br>' : ''}${
         c.SELLER_PHONE ? esc(c.SELLER_PHONE) + ' · ' : ''
@@ -1234,7 +1234,7 @@
         tax ? 'IGST: ₹' + ig.toFixed(2) : 'CGST: ₹' + cg.toFixed(2) + ' · SGST: ₹' + sg.toFixed(2)
       }</p><p><b>Amount in words:</b> ${esc(words(totalAmt))}</p>
       <p><small>Unit rate and amounts include GST. This is a computer generated invoice and does not require a signature. Goods once sold can be returned only as per the return policy at ${esc(
-        c.SITE_URL || 'https://shop.luumiya.com'
+        c.SITE_URL || 'https://fastway.live'
       )}/pages/refund-policy.html. Subject to Kolkata jurisdiction.</small></p></div>`
     );
   }
@@ -1253,7 +1253,7 @@
                 m.read ? '' : '<span class="badge warn">New</span>'
               }<div class="sub small muted">${esc(fdate(m.date))} · <a href="mailto:${esc(
                 m.email
-              )}?subject=${encodeURIComponent('Re: your message to LUUMIYA')}">${esc(m.email)}</a>${
+              )}?subject=${encodeURIComponent('Re: your message to Fastway')}">${esc(m.email)}</a>${
                 m.phone ? ' · ' + esc(m.phone) : ''
               }${m.orderId ? ' · Order ' + esc(m.orderId) : ''}</div></div>
       <div class="acts"><button class="btn ghost sm" data-mread="${esc(m.id)}" type="button">${
@@ -1500,7 +1500,7 @@
     const gfVal = ($('#gf') && $('#gf').value) || '';
     const gtVal = ($('#gt') && $('#gt').value) || '';
     const tag = gmVal || (gfVal ? gfVal + '_to_' + (gtVal || 'now') : 'All');
-    XLSX.writeFile(wb, 'LUUMIYA_GST_' + tag + '.xlsx');
+    XLSX.writeFile(wb, 'Fastway_GST_' + tag + '.xlsx');
     toast('3-Sheet GST Excel downloaded');
   }
 
@@ -1667,7 +1667,7 @@
       const url = URL.createObjectURL(new Blob([A.exportData()], { type: 'application/json' }));
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'luumiya-backup-' + dkey(new Date().toISOString()) + '.json';
+      a.download = 'fastway-backup-' + dkey(new Date().toISOString()) + '.json';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }

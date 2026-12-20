@@ -1,11 +1,11 @@
 /* ============================================================
-   LUUMIYA — site configuration. Sirf yahi file edit karni hai.
+   Fastway — site configuration. Sirf yahi file edit karni hai.
    ============================================================ */
 if (!window.CONFIG) {
   window.CONFIG = {
-    BRAND: 'LUUMIYA',
+    BRAND: 'Fastway',
     LEGAL_NAME: 'Vaani Trading',
-    SITE_URL: 'https://shop.luumiya.com',
+    SITE_URL: 'https://fastway.live',
 
     /* Seller / contact details (footer, policies, invoices me dikhte hain).
        Khali chhodne par wo line site par chhup jaati hai. */
@@ -13,14 +13,14 @@ if (!window.CONFIG) {
     SELLER_ADDRESS: 'Hansi, Haryana, India',
     SELLER_GSTIN: '',                          // e.g. '06ABCDE1234F1Z5' — Haryana GST registration ke baad bharein
     SELLER_PHONE: '',                          // e.g. '+91 98XXXXXXXX' (AdSense/E-commerce Rules ke liye recommended)
-    SUPPORT_EMAIL: 'vaniparveenhindi@gmail.com',
+    SUPPORT_EMAIL: 'mytechthala@gmail.com',
     ADMIN_EMAIL: 'vaniparveenhindi@gmail.com', // Sirf yehi email admin panel khol sakti hai (firestore.rules me bhi same likhein)
     ADMIN_EMAILS: [
       'vaniparveenhindi@gmail.com',
       'vijayhansi850@gmail.com'
     ],
     GRIEVANCE_OFFICER: 'Parveen Kumar',        // Consumer Protection (E-Commerce) Rules, 2020
-    GRIEVANCE_EMAIL: 'vaniparveenhindi@gmail.com',
+    GRIEVANCE_EMAIL: 'mytechthala@gmail.com',
 
     /* Payments: Razorpay ka live checkout sirf tab chalega jab WORKER_URL set ho
        (worker/razorpay-worker.js deploy karke URL yahan daalein). Warna sirf COD dikhega. */

@@ -1,4 +1,4 @@
-/* LUUMIYA data layer.
+/* Fastway data layer.
    Mode 'local'    : sab kuch browser localStorage me (Demo). Customer ke orders admin ko nahi dikhenge jab tak alag browser ho.
    Mode 'firebase' : Firestore + Firebase Auth (CONFIG.FIREBASE set hone par). Real store ke liye yahi use karein. */
 const Store = (() => {
@@ -12,7 +12,7 @@ const Store = (() => {
     returnDays: 7,
     announcement: ''
   };
-  const LKEY = 'luumiya_v2', CKEY = 'luumiya_cart_v2', AKEY = 'luumiya_admin_hash', SKEY = 'luumiya_admin_session';
+  const LKEY = 'fastway_v2', CKEY = 'fastway_cart_v2', AKEY = 'fastway_admin_hash', SKEY = 'fastway_admin_session';
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const r2 = (n) => Math.round(n * 100) / 100;
   const hasSeed = Array.isArray(window.SEED_PRODUCTS) && window.SEED_PRODUCTS.length > 0;
@@ -319,7 +319,7 @@ const Store = (() => {
   }
 
   /* ---------- customer sign-in (Email, Sign-up, Reset & Google) ---------- */
-  const DKEY = 'luumiya_demo_user';
+  const DKEY = 'fastway_demo_user';
   const Auth = {
     user() {
       if (MODE === 'firebase') {

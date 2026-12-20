@@ -199,9 +199,9 @@
         $('#grid').innerHTML = list.length ? list.map(card).join('')
           : `<div class="empty" style="grid-column:1/-1"><h3>No products found</h3><p class="muted">Try another category or clear your search.</p><button class="btn ghost sm" data-reset type="button">Show all products</button></div>`;
         $('#shopTitle').textContent = st.cat === 'All' ? 'All products' : st.cat;
-        $('#shopIntro').textContent = st.cat === 'All' ? 'Skincare, garments and footwear from LUUMIYA, priced in rupees with GST included.' : INTRO[st.cat];
+        $('#shopIntro').textContent = st.cat === 'All' ? 'Skincare, garments and footwear from Fastway, priced in rupees with GST included.' : INTRO[st.cat];
         $('#resultCount').textContent = list.length + (list.length === 1 ? ' product' : ' products');
-        UI.setMeta((st.cat === 'All' ? 'Shop' : st.cat) + ' | LUUMIYA', st.cat === 'All' ? null : INTRO[st.cat]);
+        UI.setMeta((st.cat === 'All' ? 'Shop' : st.cat) + ' | Fastway', st.cat === 'All' ? null : INTRO[st.cat]);
       };
       refreshCatalogView = render;
       $('#q').value = st.q;
@@ -219,7 +219,7 @@
       const renderProduct = () => {
         const p = Store.product(qs.get('id') || '');
         const box = $('#pdp');
-        if (!p) { box.innerHTML = '<div class="empty" style="margin:48px 0"><h2>This product is not available</h2><p class="muted">It may have been removed or sold out for good.</p><a class="btn" href="/shop">Continue shopping</a></div>'; UI.setMeta('Product not found | LUUMIYA');
+        if (!p) { box.innerHTML = '<div class="empty" style="margin:48px 0"><h2>This product is not available</h2><p class="muted">It may have been removed or sold out for good.</p><a class="btn" href="/shop">Continue shopping</a></div>'; UI.setMeta('Product not found | Fastway');
           let rb = document.querySelector('meta[name="robots"]'); if (!rb) { rb = document.createElement('meta'); rb.name = 'robots'; document.head.appendChild(rb); } rb.content = 'noindex, follow';
           return; }
         const sizes = p.sizes || [], colors = p.colors || [], imgs = (p.images || []).filter(Boolean);
@@ -253,15 +253,15 @@
             <details class="acc"><summary>Shipping and returns</summary><div><p>Orders are dispatched within 1-3 business days. Delivery usually takes 3-7 business days across India.</p>
               <p>${p.returnable ? `You can return or exchange this item within ${retDays} days of delivery if it is unused, unwashed and has its original tags.` : 'For hygiene reasons this item cannot be returned once opened, unless it arrives damaged, defective or incorrect.'} Read the full <a href="/pages/refund-policy">Refund and Returns Policy</a>.</p></div></details>
           </div>`;
-        UI.setMeta(p.title + ' | LUUMIYA', p.desc.slice(0, 155));
+        UI.setMeta(p.title + ' | Fastway', p.desc.slice(0, 155));
         try { /* each product gets its own canonical URL so /product?id=... pages are not merged into one */
-          const cu = ((window.CONFIG && CONFIG.SITE_URL) || 'https://shop.luumiya.com') + '/product?id=' + encodeURIComponent(p.id);
+          const cu = ((window.CONFIG && CONFIG.SITE_URL) || 'https://fastway.live') + '/product?id=' + encodeURIComponent(p.id);
           let c = document.querySelector('link[rel="canonical"]'); if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); } c.href = cu;
           const og = document.querySelector('meta[property="og:url"]'); if (og) og.content = cu;
         } catch (_) {}
         UI.jsonLd({
           '@context': 'https://schema.org', '@type': 'Product', name: p.title, description: p.desc, sku: p.sku,
-          brand: { '@type': 'Brand', name: 'LUUMIYA' },
+          brand: { '@type': 'Brand', name: p.brand || 'LUUMIYA' },
           ...(imgs.length && !imgs[0].startsWith('data:') ? { image: imgs.map((x) => (x.startsWith('/') ? CONFIG.SITE_URL + x : x)) } : {}),
           offers: { '@type': 'Offer', priceCurrency: 'INR', price: p.price, availability: left > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: CONFIG.SITE_URL + '/product?id=' + encodeURIComponent(p.id), itemCondition: 'https://schema.org/NewCondition' }
         });
@@ -518,7 +518,7 @@
               order_id: order.id,
               amount: Number(order.amount) || amountPaise,
               currency: order.currency || 'INR',
-              name: CONFIG.BRAND || 'LUUMIYA',
+              name: CONFIG.BRAND || 'Fastway',
               description: 'Order payment',
               prefill: { name: addr.name, contact: addr.mobile, email: addr.email },
               theme: { color: '#2A1634' },

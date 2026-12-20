@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// LUUMIYA Firestore rules.
+// Fastway Firestore rules.
 // Publish from Firebase Console -> Firestore -> Rules. Admin email must match js/config.js ADMIN_EMAIL.
 service cloud.firestore {
   match /databases/{database}/documents {

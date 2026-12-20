@@ -1,7 +1,7 @@
 (function () {
   // Auto-inject clean, readable Google Fonts + anti-clipping base typography
   (function loadCleanFonts() {
-    if (!document.getElementById('luumiya-google-fonts')) {
+    if (!document.getElementById('fastway-google-fonts')) {
       const p1 = document.createElement('link');
       p1.rel = 'preconnect';
       p1.href = 'https://fonts.googleapis.com';
@@ -12,7 +12,7 @@
       p2.crossOrigin = 'anonymous';
 
       const fontLink = document.createElement('link');
-      fontLink.id = 'luumiya-google-fonts';
+      fontLink.id = 'fastway-google-fonts';
       fontLink.rel = 'stylesheet';
       fontLink.href =
         'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
@@ -20,9 +20,9 @@
       document.head.append(p1, p2, fontLink);
     }
 
-    if (!document.getElementById('luumiya-font-fix-style')) {
+    if (!document.getElementById('fastway-font-fix-style')) {
       const style = document.createElement('style');
-      style.id = 'luumiya-font-fix-style';
+      style.id = 'fastway-font-fix-style';
       style.textContent = `
         :root {
           --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -236,7 +236,7 @@
       new window.Razorpay({
         key: CONFIG.RAZORPAY_KEY_ID,
         order_id: order.id,
-        name: 'LUUMIYA',
+        name: 'Fastway',
         description: 'Vaani Trading Order',
         prefill: { name: addr.name, contact: addr.mobile },
         handler: async (res) => {
